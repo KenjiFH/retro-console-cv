@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 export function AvatarWrapper({ x }: { x: number }) {
   return (
     <motion.div
-      className="pointer-events-none absolute bottom-0 z-45 hidden lg:block"
+      className="pointer-events-none absolute bottom-0 z-[45] hidden lg:block"
       animate={{ x }}
       transition={{ type: "spring", stiffness: 300, damping: 32 }}
       style={{ filter: "drop-shadow(var(--drop-shadow))" }}
