@@ -19,8 +19,9 @@ export function Dashboard() {
   const [booted, setBooted] = useState(false);
   const isMobile = useIsMobile();
 
-  const tiles = categories[catIndex].tiles;
-  const activeTile = tiles[Math.min(tileIndex, tiles.length - 1)];
+  const category = categories[catIndex]!;
+  const tiles = category.tiles;
+  const activeTile = tiles[Math.min(tileIndex, tiles.length - 1)]!;
 
   useEffect(() => {
     const t = setTimeout(() => setBooted(true), 60);
@@ -143,7 +144,7 @@ export function Dashboard() {
         <div className="relative">
           <AnimatePresence mode="wait">
             <motion.div
-              key={categories[catIndex].id}
+              key={category.id}
               initial={{ x: 400, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -500, opacity: 0 }}
