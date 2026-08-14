@@ -1,0 +1,226 @@
+export type Tile = {
+  id: string;
+  icon: string;
+  title: string;
+  subtitle: string;
+  meta?: string;
+  blurb: string;
+  bullets: string[];
+  tags?: string[];
+  link?: { label: string; href: string };
+};
+
+export type Category = {
+  id: string;
+  label: string;
+  tiles: Tile[];
+};
+
+export const categories: Category[] = [
+  {
+    id: "about",
+    label: "About Me",
+    tiles: [
+      {
+        id: "edu",
+        icon: "GraduationCap",
+        title: "Applied Computing & Data Analytics",
+        subtitle: "University of Washington Bothell",
+        meta: "B.S. — June 2027 · GPA 3.6",
+        blurb:
+          "Applied Computing student in Computing and Software Systems, focused on the seam between product strategy and shipped software.",
+        bullets: [
+          "B.S., Applied Computing — Computing and Software Systems",
+          "University of Washington Bothell · GPA 3.6",
+          "Expected graduation June 2027",
+        ],
+        tags: ["Seattle, WA", "Kenjif3@uw.edu"],
+      },
+      {
+        id: "profile",
+        icon: "User",
+        title: "Kenji Fahselt",
+        subtitle: "Technical Product Manager · Builder",
+        meta: "Seattle, WA",
+        blurb:
+          "I work where product management meets engineering: user research to validate the problem, prototypes to prove feasibility, and shipped systems that hold up in production.",
+        bullets: [
+          "Ships MVPs on aggressive timelines — 8 weeks from concept to launch",
+          "Comfortable presenting technical findings to executives and NASA sponsors",
+          "Upskills fast: SwiftUI in 2 weeks, ROS2 in 2 weeks",
+        ],
+        tags: ["Product", "Cloud", "iOS", "Research"],
+      },
+      {
+        id: "certs",
+        icon: "Award",
+        title: "Certifications & Toolkit",
+        subtitle: "Microsoft Certified: Azure AI Fundamentals",
+        meta: "Agile · SDLC · Cloud",
+        blurb:
+          "A working toolkit spanning delivery process, cloud AI platforms, and hands-on engineering.",
+        bullets: [
+          "Business & Delivery: Agile/Scrum, Jira, Figma, Miro, Trello, Git, Xcode",
+          "AI, Data & Cloud: Azure OpenAI, Azure AI Foundry, App Service, LangChain, LangSmith, RAG, Vector DBs, ETL, PyTorch",
+          "Languages: Python, Swift (SwiftUI), SQL, Java, C++, React, JavaScript, HTML/CSS",
+        ],
+        tags: ["Azure AI Fundamentals"],
+      },
+    ],
+  },
+  {
+    id: "work",
+    label: "Work Experience",
+    tiles: [
+      {
+        id: "apexiel",
+        icon: "Briefcase",
+        title: "Apexiel Inc.",
+        subtitle: "Technical Product Manager Intern (iOS Focus)",
+        meta: "June 2025 – December 2026 · Seattle, WA",
+        blurb:
+          "Led end-to-end product management for a first-to-market motorsport data analysis app, balancing executive priorities against engineering tradeoffs.",
+        bullets: [
+          "Shipped an MVP in 8 weeks, unlocking a new product line for the startup",
+          "Owned sprint planning and weekly Agile standups using Jira and Git, translating product decisions into requirements and user stories",
+          "Delivered strategy decks and go/no-go recommendations directly to the CEO",
+          "Built and demoed SwiftUI proofs of concept iteratively for executive review",
+          "Implemented Haversine algorithms to normalize raw GPS data into distance-based metrics feeding MapKit and SwiftUI Charts",
+        ],
+        tags: ["SwiftUI", "Jira", "Agile", "MapKit"],
+      },
+      {
+        id: "uw-research",
+        icon: "FlaskConical",
+        title: "University of Washington",
+        subtitle: "Undergraduate Research Assistant",
+        meta: "March 2025 – June 2025 · Bothell, WA",
+        blurb:
+          "Computer vision and autonomous navigation research presented to NASA engineering sponsors.",
+        bullets: [
+          "Presented a PyTorch + Intel RealSense D435i object detection proof of concept to NASA sponsors, securing buy-in for an autonomous vehicle initiative",
+          "Served as the interface between Mechanical, Electrical, and Software teams",
+          "Built a digital twin simulation that cut testing costs by $2,500 and accelerated the timeline by two weeks",
+          "Upskilled in ROS2 in 2 weeks — XML launch/parameter files, AMCL and Nav2 for SLAM navigation",
+        ],
+        tags: ["PyTorch", "ROS2", "SLAM", "RealSense"],
+      },
+      {
+        id: "sps",
+        icon: "HeartHandshake",
+        title: "Seattle Public Schools × Avanade",
+        subtitle: "Pro Bono Technical Product Manager · NextGen Scholars",
+        meta: "June 2026 · Seattle, WA",
+        blurb:
+          "Cold-outreach initiated engagement replacing paper-based kindergarten assessment workflows with a low-code canvas app.",
+        bullets: [
+          "Conducted on-site workflow shadowing and user research to surface a validated problem statement before any architecture decisions",
+          "Owned the end-to-end lifecycle of a Power Apps canvas application across 2 classrooms, projected to save 2+ hours weekly",
+          "Architected a zero-net-new-cost stack while maintaining FERPA compliance inside the SPS M365 trust boundary",
+        ],
+        tags: ["Power Apps", "FERPA", "User Research"],
+      },
+    ],
+  },
+  {
+    id: "cloud",
+    label: "Cloud & AI Engineering",
+    tiles: [
+      {
+        id: "compliance-agent",
+        icon: "Bot",
+        title: "B2B Vendor Contract Compliance Agent",
+        subtitle: "Agentic document intelligence on Azure",
+        meta: "Azure OpenAI · LangSmith · Slack API",
+        blurb:
+          "An end-to-end agentic workflow that ingests vendor contracts, structures them, and flags compliance risk where the team already works.",
+        bullets: [
+          "Ingests contracts through Azure AI Document Intelligence and transforms them into structured JSON for downstream risk analysis",
+          "Prompt-engineered stateless Azure OpenAI pipeline flags compliance risks while minimizing data retention risk",
+          "LangSmith for observability, token monitoring, and hallucination prevention",
+          "REST integrations (Slack API, JSON payloads) surface findings in Slack and Jira, aligned to enterprise data governance",
+        ],
+        tags: ["Azure AI", "LangSmith", "RAG", "REST"],
+      },
+      {
+        id: "etl",
+        icon: "Database",
+        title: "Structured Data Pipelines",
+        subtitle: "ETL, vector stores, and observability",
+        meta: "Python · LangChain · Vector DBs",
+        blurb:
+          "The plumbing behind the agent: extraction, normalization, and retrieval that keeps model output grounded.",
+        bullets: [
+          "Document → JSON transformation layers with schema validation",
+          "Vector database retrieval for grounded, citation-backed answers",
+          "Token and latency monitoring wired into every pipeline stage",
+        ],
+        tags: ["Python", "LangChain", "ETL"],
+      },
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Mobile Development",
+    tiles: [
+      {
+        id: "motorsport",
+        icon: "Smartphone",
+        title: "Motorsport Tracker",
+        subtitle: "SwiftUI telemetry & sensor data pipeline",
+        meta: "Swift · MapKit · SwiftUI Charts",
+        blurb:
+          "A first-to-market motorsport data analysis app turning raw phone GPS into lap-quality distance and pace metrics.",
+        bullets: [
+          "Haversine-based transformation pipeline normalizes raw GPS into distance metrics",
+          "MapKit route rendering paired with a SwiftUI Charts visualization engine",
+          "Iterative proof-of-concept builds demoed for executive review before full build-out",
+          "SwiftUI framework upskilling completed in under 2 weeks",
+        ],
+        tags: ["SwiftUI", "MapKit", "Sensors", "Charts"],
+      },
+      {
+        id: "poc",
+        icon: "Layers",
+        title: "Rapid SwiftUI Prototypes",
+        subtitle: "Feasibility spikes for executive review",
+        meta: "Xcode · Experiment Design",
+        blurb:
+          "Short-cycle prototypes used to test technical feasibility and de-risk roadmap bets before committing engineering time.",
+        bullets: [
+          "Experiment design used to validate feasibility ahead of full build-out",
+          "Demo-first culture: every decision backed by something runnable",
+          "Findings translated into user stories and sprint scope",
+        ],
+        tags: ["Xcode", "Prototyping"],
+      },
+    ],
+  },
+  {
+    id: "contact",
+    label: "Contact",
+    tiles: [
+      {
+        id: "email",
+        icon: "Mail",
+        title: "Get in touch",
+        subtitle: "Kenjif3@uw.edu",
+        meta: "Seattle, WA",
+        blurb:
+          "Open to technical product management and software internships and new-grad roles.",
+        bullets: ["Email: Kenjif3@uw.edu", "Based in Seattle, WA", "LinkedIn: /in/kenjifahselt"],
+        link: { label: "Send an email", href: "mailto:Kenjif3@uw.edu" },
+      },
+      {
+        id: "linkedin",
+        icon: "Linkedin",
+        title: "LinkedIn",
+        subtitle: "Professional profile",
+        meta: "Connect",
+        blurb: "Full work history, recommendations, and project write-ups.",
+        bullets: ["Experience timeline", "Certifications", "Project highlights"],
+        link: { label: "View LinkedIn", href: "https://www.linkedin.com/in/kenjifahselt" },
+      },
+    ],
+  },
+];

@@ -19,6 +19,11 @@
  */
 
 @theme inline {
+  --font-nxe: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  --color-nxe-green: var(--nxe-green);
+  --color-nxe-green-bright: var(--nxe-green-bright);
+  --color-nxe-green-deep: var(--nxe-green-deep);
+  --color-floor: var(--floor);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -26,6 +31,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -63,6 +69,40 @@
 
 :root {
   --radius: 0.625rem;
+
+  /* --- NXE design system --- */
+  --nxe-green: oklch(0.74 0.2 132);
+  --nxe-green-bright: oklch(0.9 0.19 130);
+  --nxe-green-deep: oklch(0.42 0.13 140);
+  --floor: oklch(0.78 0.005 240);
+  --nxe-sky: radial-gradient(
+      130% 110% at 14% 0%,
+      oklch(0.88 0.2 128) 0%,
+      oklch(0.72 0.2 132) 26%,
+      oklch(0.52 0.15 145) 48%,
+      oklch(0.62 0.06 200) 72%,
+      oklch(0.9 0.04 95) 100%
+    ),
+    linear-gradient(180deg, oklch(0.7 0.17 135) 0%, oklch(0.45 0.11 150) 60%, oklch(0.6 0.04 210) 100%);
+  --nxe-floor: linear-gradient(
+    180deg,
+    oklch(0.62 0.01 240) 0%,
+    oklch(0.8 0.006 240) 22%,
+    oklch(0.9 0.004 240) 60%,
+    oklch(0.82 0.006 240) 100%
+  );
+  --tile-face: linear-gradient(
+    180deg,
+    oklch(0.99 0.02 128) 0%,
+    oklch(0.92 0.16 130) 22%,
+    oklch(0.74 0.2 133) 55%,
+    oklch(0.34 0.1 145) 100%
+  );
+  --tile-gloss: linear-gradient(180deg, oklch(1 0 0 / 0.55) 0%, oklch(1 0 0 / 0.05) 45%, transparent 60%);
+  --shadow-tile: 0 24px 48px -12px oklch(0.2 0.05 150 / 0.6), 0 2px 0 0 oklch(1 0 0 / 0.35) inset;
+  --drop-shadow: 0 30px 60px -20px oklch(0.15 0.03 150 / 0.75);
+  --glow-green: 0 0 60px oklch(0.85 0.2 130 / 0.45);
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -138,7 +178,57 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: oklch(0.15 0.02 150);
+    color: oklch(0.99 0 0);
+    font-family: var(--font-nxe);
+    overflow: hidden;
   }
 }
+
+@utility nxe-sky {
+  background: var(--nxe-sky);
+}
+
+@utility nxe-floor {
+  background: var(--nxe-floor);
+}
+
+@utility tile-face {
+  background: var(--tile-face);
+  box-shadow: var(--shadow-tile);
+}
+
+@utility tile-gloss {
+  background: var(--tile-gloss);
+}
+
+@utility text-shadow-nxe {
+  text-shadow: 0 2px 6px oklch(0.2 0.04 150 / 0.6);
+}
+
+@utility scrollbar-nxe {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nxe-green) transparent;
+}
+
+@keyframes nxe-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-14vw, -22vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@utility bokeh {
+  animation: nxe-drift linear infinite;
+  border-radius: 9999px;
+  border: 1px solid oklch(1 0 0 / 0.35);
+  background: radial-gradient(circle at 35% 30%, oklch(1 0 0 / 0.28), transparent 65%);
+}
+
