@@ -1,0 +1,85 @@
+import { motion } from "motion/react";
+import type { Tile } from "@/data/portfolio";
+import { TileIcon } from "./TileIcon";
+
+const spring = { type: "spring" as const, stiffness: 420, damping: 36, mass: 0.9 };
+
+function TileFace({ tile, active }: { tile: Tile; active: boolean }) {
+  return (
+    <div className="tile-face relative size-full overflow-hidden rounded-[10px]">
+      <div className="tile-gloss pointer-events-none absolute inset-0" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 20% 30%, oklch(1 0 0 / 0.18) 0 12px, transparent 13px), radial-gradient(circle at 72% 62%, oklch(1 0 0 / 0.12) 0 22px, transparent 23px), radial-gradient(circle at 45% 85%, oklch(1 0 0 / 0.1) 0 30px, transparent 31px)",
+        }}
+      />
+      <div className="relative flex size-full flex-col items-center justify-center px-6">
+        <TileIcon name={tile.icon} size={active ? 108 : 84} />
+      </div>
+      <div className="absolute inset-x-0 bottom-0 p-4 text-left">
+        <p className="text-shadow-nxe truncate text-[1.15rem] font-semibold text-white">{tile.title}</p>
+        <p className="truncate text-[0.8rem] font-light text-white/70">{tile.subtitle}</p>
+      </div>
+      {active && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-white/90 shadow-[0_0_18px_oklch(1_0_0/0.9)]" />
+      )}
+    </div>
+  );
+}
+
+type Props = {
+  tiles: Tile[];
+  index: number;
+  onFocus: (i: number) => void;
+  onOpen: () => void;
+};
+
+export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
+  return (
+    <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
+      {tiles.map((tile, i) => {
+        const offset = i - index;
+        const active = offset === 0;
+        const size = active ? 1 : Math.max(0.62, 0.85 - (offset - 1) * 0.1);
+        const gone = offset < 0;
+
+        return (
+          <motion.button
+            type="button"
+            key={tile.id}
+            onClick={() => (active ? onOpen() : onFocus(i))}
+            aria-label={tile.title}
+            className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] w-[clamp(220px,26vw,340px)] origin-bottom-left cursor-pointer outline-none"
+            animate={{
+              x: gone ? -520 : offset * (window.innerWidth < 768 ? 120 : 210),
+              y: gone ? 0 : offset * 22,
+              scale: gone ? 0.7 : size,
+              opacity: gone ? 0 : active ? 1 : 0.9,
+              filter: active ? "brightness(1)" : `brightness(${0.72 - offset * 0.04})`,
+              zIndex: 40 - Math.abs(offset),
+            }}
+            transition={spring}
+          >
+            <TileFace tile={tile} active={active} />
+            {/* floor reflection */}
+            <div
+              className="pointer-events-none absolute inset-x-0 top-full h-[45%] overflow-hidden"
+              style={{
+                transform: "scaleY(-1)",
+                opacity: active ? 0.3 : 0.14,
+                maskImage: "linear-gradient(to top, transparent 10%, black 100%)",
+                WebkitMaskImage: "linear-gradient(to top, transparent 10%, black 100%)",
+              }}
+            >
+              <div className="h-[240%] w-full">
+                <TileFace tile={tile} active={false} />
+              </div>
+            </div>
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
