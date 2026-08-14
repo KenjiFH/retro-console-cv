@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const spring = { type: "spring" as const, stiffness: 420, damping: 36, mass: 0.9 };
 
@@ -37,6 +38,8 @@ type Props = {
 };
 
 export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
+  const isMobile = useIsMobile();
+  const gap = isMobile ? 120 : 210;
   return (
     <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
       {tiles.map((tile, i) => {
@@ -53,7 +56,7 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
             aria-label={tile.title}
             className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] w-[clamp(220px,26vw,340px)] origin-bottom-left cursor-pointer outline-none"
             animate={{
-              x: gone ? -520 : offset * (window.innerWidth < 768 ? 120 : 210),
+              x: gone ? -520 : offset * gap,
               y: gone ? 0 : offset * 22,
               scale: gone ? 0.7 : size,
               opacity: gone ? 0 : active ? 1 : 0.9,
