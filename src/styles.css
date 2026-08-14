@@ -178,7 +178,57 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: oklch(0.15 0.02 150);
+    color: oklch(0.99 0 0);
+    font-family: var(--font-nxe);
+    overflow: hidden;
   }
 }
+
+@utility nxe-sky {
+  background: var(--nxe-sky);
+}
+
+@utility nxe-floor {
+  background: var(--nxe-floor);
+}
+
+@utility tile-face {
+  background: var(--tile-face);
+  box-shadow: var(--shadow-tile);
+}
+
+@utility tile-gloss {
+  background: var(--tile-gloss);
+}
+
+@utility text-shadow-nxe {
+  text-shadow: 0 2px 6px oklch(0.2 0.04 150 / 0.6);
+}
+
+@utility scrollbar-nxe {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nxe-green) transparent;
+}
+
+@keyframes nxe-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-14vw, -22vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@utility bokeh {
+  animation: nxe-drift linear infinite;
+  border-radius: 9999px;
+  border: 1px solid oklch(1 0 0 / 0.35);
+  background: radial-gradient(circle at 35% 30%, oklch(1 0 0 / 0.28), transparent 65%);
+}
+
