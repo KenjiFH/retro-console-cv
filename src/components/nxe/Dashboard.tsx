@@ -113,7 +113,7 @@ export function Dashboard() {
     };
   }, []);
 
-  const avatarX = (isMobile ? 120 : 210) * (tiles.length > 1 ? 1 : 0) + (isMobile ? 130 : 250);
+  const avatarX = (isMobile ? 120 : 210) + (isMobile ? 150 : 300);
 
   return (
     <motion.main
@@ -167,7 +167,7 @@ export function Dashboard() {
           <AvatarWrapper x={avatarX} />
         </div>
 
-        <div className="mt-6 max-w-md">
+        <div className="relative z-40 mt-10 max-w-md">
           <p className="text-shadow-nxe text-sm font-light text-white/70">
             {activeTile.meta}
           </p>
