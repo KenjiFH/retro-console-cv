@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Trophy, Star, Gamepad2, X, User, BarChart3 } from "lucide-react";
 import gamerpic from "@/assets/gamerpic.jpg";
 import { categories } from "@/data/portfolio";
+import { playNxe } from "@/lib/nxe-sound";
 
 const REP = 4.5;
 
@@ -134,7 +135,11 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => setActiveTab(tab.id)}
+                      onClick={() => {
+                        if (tab.id === activeTab) return;
+                        playNxe("tab");
+                        setActiveTab(tab.id);
+                      }}
                       className={`relative flex items-center gap-2 rounded-t-[6px] px-4 py-2.5 text-sm font-semibold transition-colors ${
                         isActive
                           ? "text-white"

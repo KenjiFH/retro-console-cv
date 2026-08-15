@@ -190,8 +190,9 @@ export const categories: Category[] = [
     ],
   },
   {
-    id: "cloud",
-    label: "Cloud & AI Engineering",
+    id: "projects",
+    label: "Projects",
+
     tiles: [
       {
         id: "compliance-agent",
@@ -224,13 +225,8 @@ export const categories: Category[] = [
         ],
         tags: ["Python", "LangChain", "ETL"],
       },
-    ],
-  },
-  {
-    id: "mobile",
-    label: "Mobile Development",
-    tiles: [
       {
+
         id: "motorsport",
         icon: "Smartphone",
         title: "Motorsport Tracker",
@@ -275,7 +271,12 @@ export const categories: Category[] = [
         meta: "Seattle, WA",
         blurb:
           "Open to technical product management and software internships and new-grad roles.",
-        bullets: ["Email: Kenjif3@uw.edu", "Based in Seattle, WA", "LinkedIn: /in/kenjifahselt"],
+        bullets: [
+          "Email: Kenjif3@uw.edu",
+          "Based in Seattle, WA",
+          "LinkedIn: /in/kenjifahselt",
+          "GitHub: github.com/KenjiFH",
+        ],
         link: { label: "Send an email", href: "mailto:Kenjif3@uw.edu" },
       },
       {
@@ -288,6 +289,17 @@ export const categories: Category[] = [
         bullets: ["Experience timeline", "Certifications", "Project highlights"],
         link: { label: "View LinkedIn", href: "https://www.linkedin.com/in/kenjifahselt" },
       },
+      {
+        id: "github",
+        icon: "Github",
+        title: "GitHub",
+        subtitle: "github.com/KenjiFH",
+        meta: "Code & projects",
+        blurb: "Source code for the projects above — apps, pipelines, and prototypes.",
+        bullets: ["Swift & SwiftUI apps", "Python data and AI pipelines", "Experiments and prototypes"],
+        link: { label: "View GitHub", href: "https://github.com/KenjiFH" },
+      },
+
     ],
   },
 ];
