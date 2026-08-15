@@ -103,7 +103,7 @@ export function Dashboard() {
           break;
       }
     },
-    [open, tiles.length],
+    [open, tiles.length, openTile],
   );
 
   useGamepad(act);
