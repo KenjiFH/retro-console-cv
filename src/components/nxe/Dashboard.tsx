@@ -202,11 +202,8 @@ export function Dashboard() {
         </div>
       </section>
 
-      <footer className="absolute inset-x-0 bottom-0 z-40 flex items-center justify-between p-6 sm:p-10">
+      <footer className="absolute inset-x-0 bottom-0 z-40 flex items-center p-6 sm:p-10">
         <HintBar mode={open ? "detail" : "dashboard"} />
-        <div className="grid size-12 place-items-center rounded-full bg-white/85 text-[0.7rem] font-bold tracking-tight text-nxe-green-deep shadow-[0_6px_20px_oklch(0.2_0_0/0.4)]">
-          XBOX
-        </div>
       </footer>
 
       <ProfileModal
