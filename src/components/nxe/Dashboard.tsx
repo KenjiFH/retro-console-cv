@@ -3,14 +3,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { categories } from "@/data/portfolio";
 import { playNxe } from "@/lib/nxe-sound";
 import { useGamepad, type PadAction } from "@/hooks/use-gamepad";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { Backdrop } from "./Backdrop";
 import { CategoryMenu } from "./CategoryMenu";
 import { TileDeck } from "./TileDeck";
 import { DetailModal } from "./DetailModal";
 import { HintBar } from "./HintBar";
 import { GamerCard } from "./GamerCard";
-import { AvatarWrapper } from "./AvatarWrapper";
+import { ProfileModal } from "./ProfileModal";
 import { AchievementToast, type AchievementPopup, type ToastCorner } from "./AchievementToast";
 
 export function Dashboard() {
@@ -18,7 +17,7 @@ export function Dashboard() {
   const [tileIndex, setTileIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [booted, setBooted] = useState(false);
-  const isMobile = useIsMobile();
+  const [profileOpen, setProfileOpen] = useState(false);
 
   const category = categories[catIndex]!;
   const tiles = category.tiles;
@@ -35,9 +34,12 @@ export function Dashboard() {
   const [popup, setPopup] = useState<AchievementPopup | null>(null);
   const popupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (popupTimer.current) clearTimeout(popupTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (popupTimer.current) clearTimeout(popupTimer.current);
+    },
+    [],
+  );
 
   const openTile = useCallback(() => {
     playNxe("select");
@@ -54,7 +56,6 @@ export function Dashboard() {
     if (popupTimer.current) clearTimeout(popupTimer.current);
     popupTimer.current = setTimeout(() => setPopup(null), 4500);
   }, [tileIndex, tiles]);
-
 
   const act = useCallback(
     (action: PadAction) => {
@@ -140,8 +141,6 @@ export function Dashboard() {
     };
   }, []);
 
-  const avatarX = (isMobile ? 120 : 210) + (isMobile ? 150 : 300);
-
   return (
     <motion.main
       initial={{ opacity: 0 }}
@@ -164,7 +163,12 @@ export function Dashboard() {
             }}
           />
         </div>
-        <GamerCard />
+        <GamerCard
+          onClick={() => {
+            playNxe("select");
+            setProfileOpen(true);
+          }}
+        />
       </header>
 
       <section className="absolute inset-x-0 bottom-[16%] z-30 px-6 sm:px-10">
@@ -188,13 +192,10 @@ export function Dashboard() {
               />
             </motion.div>
           </AnimatePresence>
-          <AvatarWrapper x={avatarX} />
         </div>
 
         <div className="relative z-40 mt-10 max-w-md">
-          <p className="text-shadow-nxe text-sm font-light text-white/70">
-            {activeTile.meta}
-          </p>
+          <p className="text-shadow-nxe text-sm font-light text-white/70">{activeTile.meta}</p>
           <p className="text-shadow-nxe text-sm font-light text-white/50">
             {tileIndex + 1} of {tiles.length}
           </p>
@@ -207,6 +208,14 @@ export function Dashboard() {
           XBOX
         </div>
       </footer>
+
+      <ProfileModal
+        open={profileOpen}
+        onClose={() => {
+          playNxe("back");
+          setProfileOpen(false);
+        }}
+      />
 
       <DetailModal tile={open ? activeTile : null} onClose={() => setOpen(false)} />
 

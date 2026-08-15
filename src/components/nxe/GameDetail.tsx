@@ -9,7 +9,9 @@ function Stars({ rating }: { rating: number }) {
           key={i}
           size={14}
           strokeWidth={1.5}
-          className={i < Math.round(rating) ? "fill-nxe-green-bright text-nxe-green-bright" : "text-white/35"}
+          className={
+            i < Math.round(rating) ? "fill-nxe-green-bright text-nxe-green-bright" : "text-white/35"
+          }
         />
       ))}
       <span className="ml-1.5 text-xs font-light text-white/60">{rating.toFixed(1)}</span>
@@ -68,7 +70,9 @@ export function GameDetail({ tile }: { tile: Tile }) {
       <div className="space-y-6 p-6">
         <div>
           <div className="mb-2 flex items-end justify-between">
-            <p className="text-sm font-semibold uppercase tracking-widest text-white/70">Gamerscore</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-white/70">
+              Gamerscore
+            </p>
             <p className="text-sm text-white/70">
               <span className="text-lg font-semibold text-white">{game.gamerscore.earned}</span> /{" "}
               {game.gamerscore.total} G
@@ -83,7 +87,9 @@ export function GameDetail({ tile }: { tile: Tile }) {
         </div>
 
         <div>
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/70">Summary</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/70">
+            Summary
+          </p>
           <p className="text-[1.02rem] font-light leading-relaxed text-white/85">{tile.blurb}</p>
         </div>
 
@@ -112,14 +118,18 @@ export function GameDetail({ tile }: { tile: Tile }) {
                   <p className="truncate text-[0.95rem] font-semibold text-white">{a.name}</p>
                   <p className="truncate text-[0.8rem] font-light text-white/65">{a.desc}</p>
                 </div>
-                <span className="shrink-0 text-sm font-semibold text-nxe-green-bright">{a.points} G</span>
+                <span className="shrink-0 text-sm font-semibold text-nxe-green-bright">
+                  {a.points} G
+                </span>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/70">Highlights</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/70">
+            Highlights
+          </p>
           <ul className="space-y-3">
             {tile.bullets.map((b) => (
               <li key={b} className="flex gap-3 text-[0.95rem] font-light text-white/80">
