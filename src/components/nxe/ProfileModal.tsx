@@ -38,17 +38,19 @@ function RepStars() {
       {[0, 1, 2, 3, 4].map((i) => (
         <Star
           key={i}
-          size={16}
+          size={14}
           strokeWidth={1.5}
           className={
-            i < Math.round(REP) ? "fill-nxe-green-bright text-nxe-green-bright" : "text-white/35"
+            i < Math.round(REP)
+              ? "fill-[oklch(0.78_0.16_66)] text-[oklch(0.78_0.16_66)]"
+              : "text-white/25"
           }
         />
       ))}
-      <span className="ml-2 text-xs font-light text-white/60">Rep {REP.toFixed(1)}/5</span>
     </div>
   );
 }
+
 
 export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [activeTab, setActiveTab] = useState<TabId>("bio");
@@ -76,93 +78,91 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.8, y: 30, opacity: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="scrollbar-nxe relative flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-[12px] border border-white/25 shadow-[0_40px_90px_-30px_oklch(0.15_0.03_150/0.9)]"
-            style={{
-              background:
-                "linear-gradient(180deg, oklch(0.28 0.03 150 / 0.97), oklch(0.18 0.02 160 / 0.97))",
-            }}
+            className="gamercard-panel scrollbar-nxe relative flex max-h-[82vh] w-full max-w-xl flex-col overflow-hidden rounded-[6px] border border-black/40 shadow-[0_40px_90px_-30px_oklch(0.12_0.02_150/0.9)]"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white/80 transition-colors hover:bg-white/20"
+              className="absolute right-2 top-1.5 z-10 grid size-7 place-items-center rounded-[3px] text-black/60 transition-colors hover:bg-black/15 hover:text-black/90"
             >
-              <X size={16} />
+              <X size={15} />
             </button>
 
-            {/* Header */}
-            <div
-              className="flex shrink-0 items-center gap-5 border-b border-white/15 p-6"
-              style={{
-                background: "linear-gradient(180deg, oklch(0.85 0.17 130 / 0.35), transparent)",
-              }}
-            >
+            {/* Gamertag bar */}
+            <div className="gamercard-header shrink-0 px-4 py-2">
+              <h2 className="text-[1.05rem] font-semibold tracking-wide text-white drop-shadow-[0_1px_1px_oklch(0.3_0.06_60)]">
+                KenjiF3
+              </h2>
+            </div>
+
+            {/* Gamercard summary */}
+            <div className="flex shrink-0 items-start gap-3 border-b border-black/30 bg-black/15 p-3">
               <img
                 src={gamerpic}
                 alt="Gamerpic"
                 loading="lazy"
                 width={512}
                 height={512}
-                className="size-24 shrink-0 rounded-[8px] border border-white/40 object-cover shadow-[0_8px_24px_oklch(0.2_0_0/0.5)]"
+                className="size-16 shrink-0 rounded-[3px] border border-white/25 object-cover"
               />
-              <div className="min-w-0">
-                <h2 className="text-shadow-nxe text-2xl font-semibold text-white sm:text-3xl">
-                  KenjiF3
-                </h2>
-                <p className="text-nxe-green-bright">Applied Computing &amp; Data Analytics</p>
-                <div className="mt-2">
-                  <RepStars />
+              <dl className="min-w-0 flex-1 space-y-0.5 text-[0.85rem] text-white/85">
+                <div className="flex items-center justify-between gap-3">
+                  <dt>Rep</dt>
+                  <dd>
+                    <RepStars />
+                  </dd>
                 </div>
-              </div>
-              <div className="ml-auto hidden text-right sm:block">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-widest text-white/60">
-                  Gamerscore
-                </p>
-                <p className="text-3xl font-light text-white">
-                  {earnedGamerscore} <span className="text-base text-nxe-green-bright">G</span>
-                </p>
-              </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt>Gamerscore</dt>
+                  <dd className="flex items-center gap-1.5 font-semibold text-white">
+                    {earnedGamerscore}
+                    <span className="grid size-4 place-items-center rounded-full bg-white/25 text-[0.6rem]">
+                      G
+                    </span>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt>Achievements</dt>
+                  <dd className="font-semibold text-white">{unlockedCount}</dd>
+                </div>
+              </dl>
             </div>
 
-            {/* Xbox 360-style tab bar */}
-            <div className="shrink-0 border-b border-white/15 bg-black/20 px-6 pt-4">
-              <div className="flex gap-1">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => {
-                        if (tab.id === activeTab) return;
-                        playNxe("tab");
-                        setActiveTab(tab.id);
-                      }}
-                      className={`relative flex items-center gap-2 rounded-t-[6px] px-4 py-2.5 text-sm font-semibold transition-colors ${
-                        isActive
-                          ? "text-white"
-                          : "text-white/60 hover:bg-white/5 hover:text-white/90"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.div
-                          layoutId="profile-tab-active"
-                          className="absolute inset-0 rounded-t-[6px] border border-white/30 bg-nxe-green-deep/85"
-                          style={{ boxShadow: "inset 0 2px 0 0 oklch(1 0 0 / 0.25)" }}
-                          transition={{ type: "spring", stiffness: 500, damping: 35 }}
-                        />
-                      )}
-                      <span className="relative z-10 flex items-center gap-2">
-                        <Icon size={16} />
-                        {tab.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Blade list tabs */}
+            <div className="shrink-0">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      if (tab.id === activeTab) return;
+                      playNxe("tab");
+                      setActiveTab(tab.id);
+                    }}
+                    className={`relative flex w-full items-center gap-2.5 border-b border-white/10 px-4 py-2.5 text-left text-[0.95rem] transition-colors ${
+                      isActive ? "text-white" : "text-white/45 hover:text-white/80"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="profile-tab-active"
+                        className="gamercard-row-active absolute inset-0"
+                        transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                      />
+                    )}
+                    <span className="relative z-10 flex items-center gap-2.5 font-semibold">
+                      <Icon size={15} />
+                      {tab.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+
 
             {/* Tab content */}
             <div className="scrollbar-nxe min-h-0 flex-1 overflow-y-auto p-6">
