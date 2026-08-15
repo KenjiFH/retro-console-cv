@@ -184,10 +184,7 @@ export function Dashboard() {
                   playNxe("snap");
                   setTileIndex(i);
                 }}
-                onOpen={() => {
-                  playNxe("select");
-                  setOpen(true);
-                }}
+                onOpen={openTile}
               />
             </motion.div>
           </AnimatePresence>
