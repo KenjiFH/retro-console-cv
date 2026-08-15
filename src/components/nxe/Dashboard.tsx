@@ -11,6 +11,7 @@ import { DetailModal } from "./DetailModal";
 import { HintBar } from "./HintBar";
 import { GamerCard } from "./GamerCard";
 import { AvatarWrapper } from "./AvatarWrapper";
+import { AchievementToast, type AchievementPopup, type ToastCorner } from "./AchievementToast";
 
 export function Dashboard() {
   const [catIndex, setCatIndex] = useState(0);
