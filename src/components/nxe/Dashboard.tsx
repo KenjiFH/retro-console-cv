@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { categories } from "@/data/portfolio";
 import { playNxe } from "@/lib/nxe-sound";
