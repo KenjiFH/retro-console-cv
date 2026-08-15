@@ -1,5 +1,5 @@
 // Synthesized NXE-style UI sounds via the Web Audio API (no asset downloads).
-type Kind = "boot" | "tick" | "snap" | "select" | "back";
+type Kind = "boot" | "tick" | "snap" | "select" | "back" | "achievement";
 
 let ctx: AudioContext | null = null;
 
