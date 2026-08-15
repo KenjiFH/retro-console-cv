@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { categories } from "@/data/portfolio";
 import { playNxe } from "@/lib/nxe-sound";
 import { useGamepad, type PadAction } from "@/hooks/use-gamepad";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { Backdrop } from "./Backdrop";
 import { CategoryMenu } from "./CategoryMenu";
 import { TileDeck } from "./TileDeck";
@@ -19,7 +18,6 @@ export function Dashboard() {
   const [open, setOpen] = useState(false);
   const [booted, setBooted] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const isMobile = useIsMobile();
 
   const category = categories[catIndex]!;
   const tiles = category.tiles;
