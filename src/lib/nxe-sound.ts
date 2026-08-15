@@ -1,5 +1,5 @@
 // Synthesized NXE-style UI sounds via the Web Audio API (no asset downloads).
-type Kind = "boot" | "tick" | "snap" | "select" | "back" | "achievement";
+type Kind = "boot" | "tick" | "snap" | "select" | "back" | "achievement" | "tab";
 
 let ctx: AudioContext | null = null;
 
@@ -77,6 +77,13 @@ export function playNxe(kind: Kind) {
     case "back":
       blip(ac, { freq: 420, to: 200, dur: 0.16, gain: 0.07, type: "triangle" });
       break;
+    case "tab": {
+      // Short two-note blade chime for switching profile tabs.
+      blip(ac, { freq: 880, to: 1320, dur: 0.12, gain: 0.06, type: "sine" });
+      blip(ac, { freq: 1320, dur: 0.18, gain: 0.035, type: "triangle", delay: 0.07 });
+      noise(ac, 0.06, 0.02, 4200);
+      break;
+    }
     case "achievement": {
       // Two-note rising chime with a shimmer tail (NXE "achievement unlocked").
       const notes = [784, 1046.5, 1568];
