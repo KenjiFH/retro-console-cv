@@ -97,8 +97,7 @@ export function Dashboard() {
           });
           break;
         case "a":
-          playNxe("select");
-          setOpen(true);
+          openTile();
           break;
         case "b":
           break;
