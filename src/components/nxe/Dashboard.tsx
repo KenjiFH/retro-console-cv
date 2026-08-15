@@ -209,6 +209,8 @@ export function Dashboard() {
       </footer>
 
       <DetailModal tile={open ? activeTile : null} onClose={() => setOpen(false)} />
+
+      <AchievementToast popup={popup} corner={toastCorner} />
     </motion.main>
   );
 }
