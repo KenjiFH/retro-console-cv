@@ -190,8 +190,9 @@ export const categories: Category[] = [
     ],
   },
   {
-    id: "cloud",
-    label: "Cloud & AI Engineering",
+    id: "projects",
+    label: "Projects",
+
     tiles: [
       {
         id: "compliance-agent",
@@ -224,13 +225,8 @@ export const categories: Category[] = [
         ],
         tags: ["Python", "LangChain", "ETL"],
       },
-    ],
-  },
-  {
-    id: "mobile",
-    label: "Mobile Development",
-    tiles: [
       {
+
         id: "motorsport",
         icon: "Smartphone",
         title: "Motorsport Tracker",
