@@ -9,9 +9,7 @@ export function GamerCard({ onClick }: { onClick?: () => void }) {
       className="flex items-center gap-4 rounded-[8px] p-1 outline-none transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-white/70"
     >
       <div className="text-right">
-        <p className="text-shadow-nxe text-[1.6rem] font-light leading-tight text-white">
-          KenjiF3
-        </p>
+        <p className="text-shadow-nxe text-[1.6rem] font-light leading-tight text-white">KenjiF3</p>
         <p className="text-shadow-nxe text-lg font-light text-white/80">
           2027 <span className="ml-1 rounded-full bg-white/20 px-2 text-sm">G</span>
         </p>

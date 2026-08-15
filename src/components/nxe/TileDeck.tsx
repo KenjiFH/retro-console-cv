@@ -20,7 +20,9 @@ function TileFace({ tile, active }: { tile: Tile; active: boolean }) {
         <TileIcon name={tile.icon} size={active ? 108 : 84} />
       </div>
       <div className="absolute inset-x-0 bottom-0 p-4 text-left">
-        <p className="text-shadow-nxe truncate text-[1.15rem] font-semibold text-white">{tile.title}</p>
+        <p className="text-shadow-nxe truncate text-[1.15rem] font-semibold text-white">
+          {tile.title}
+        </p>
         <p className="truncate text-[0.8rem] font-light text-white/70">{tile.subtitle}</p>
       </div>
       {active && (

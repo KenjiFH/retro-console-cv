@@ -41,8 +41,7 @@ export function DetailModal({ tile, onClose }: { tile: Tile | null; onClose: () 
                 <div
                   className="flex items-start gap-5 border-b border-white/15 p-6"
                   style={{
-                    background:
-                      "linear-gradient(180deg, oklch(0.85 0.17 130 / 0.35), transparent)",
+                    background: "linear-gradient(180deg, oklch(0.85 0.17 130 / 0.35), transparent)",
                   }}
                 >
                   <div className="tile-face grid size-20 shrink-0 place-items-center rounded-[8px]">
@@ -58,7 +57,9 @@ export function DetailModal({ tile, onClose }: { tile: Tile | null; onClose: () 
                 </div>
 
                 <div className="space-y-5 p-6">
-                  <p className="text-[1.02rem] font-light leading-relaxed text-white/85">{tile.blurb}</p>
+                  <p className="text-[1.02rem] font-light leading-relaxed text-white/85">
+                    {tile.blurb}
+                  </p>
                   <ul className="space-y-3">
                     {tile.bullets.map((b) => (
                       <li key={b} className="flex gap-3 text-[0.95rem] font-light text-white/80">

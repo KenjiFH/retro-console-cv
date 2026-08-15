@@ -34,9 +34,12 @@ export function Dashboard() {
   const [popup, setPopup] = useState<AchievementPopup | null>(null);
   const popupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (popupTimer.current) clearTimeout(popupTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (popupTimer.current) clearTimeout(popupTimer.current);
+    },
+    [],
+  );
 
   const openTile = useCallback(() => {
     playNxe("select");
@@ -53,7 +56,6 @@ export function Dashboard() {
     if (popupTimer.current) clearTimeout(popupTimer.current);
     popupTimer.current = setTimeout(() => setPopup(null), 4500);
   }, [tileIndex, tiles]);
-
 
   const act = useCallback(
     (action: PadAction) => {
@@ -193,9 +195,7 @@ export function Dashboard() {
         </div>
 
         <div className="relative z-40 mt-10 max-w-md">
-          <p className="text-shadow-nxe text-sm font-light text-white/70">
-            {activeTile.meta}
-          </p>
+          <p className="text-shadow-nxe text-sm font-light text-white/70">{activeTile.meta}</p>
           <p className="text-shadow-nxe text-sm font-light text-white/50">
             {tileIndex + 1} of {tiles.length}
           </p>

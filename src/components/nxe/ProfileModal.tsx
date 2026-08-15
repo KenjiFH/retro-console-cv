@@ -18,7 +18,9 @@ function RepStars() {
           key={i}
           size={16}
           strokeWidth={1.5}
-          className={i < Math.round(REP) ? "fill-nxe-green-bright text-nxe-green-bright" : "text-white/35"}
+          className={
+            i < Math.round(REP) ? "fill-nxe-green-bright text-nxe-green-bright" : "text-white/35"
+          }
         />
       ))}
       <span className="ml-2 text-xs font-light text-white/60">Rep {REP.toFixed(1)}/5</span>
@@ -80,7 +82,9 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                 className="size-24 shrink-0 rounded-[8px] border border-white/40 object-cover shadow-[0_8px_24px_oklch(0.2_0_0/0.5)]"
               />
               <div className="min-w-0">
-                <h2 className="text-shadow-nxe text-2xl font-semibold text-white sm:text-3xl">KenjiF3</h2>
+                <h2 className="text-shadow-nxe text-2xl font-semibold text-white sm:text-3xl">
+                  KenjiF3
+                </h2>
                 <p className="text-nxe-green-bright">Applied Computing &amp; Data Analytics</p>
                 <div className="mt-2">
                   <RepStars />
@@ -117,11 +121,13 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/70">Bio</p>
+                <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/70">
+                  Bio
+                </p>
                 <p className="text-[1.02rem] font-light leading-relaxed text-white/85">
                   Tech consultant and builder focused on cloud, data, and AI-driven products. I like
-                  turning messy problems into clean systems &mdash; and dashboards that feel like a game
-                  console. Currently exploring applied ML, mobile, and platform engineering.
+                  turning messy problems into clean systems &mdash; and dashboards that feel like a
+                  game console. Currently exploring applied ML, mobile, and platform engineering.
                 </p>
               </div>
 
@@ -140,8 +146,12 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                           <Trophy size={20} className="text-white" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[0.95rem] font-semibold text-white">{a.name}</p>
-                          <p className="truncate text-[0.8rem] font-light text-white/65">{t.title}</p>
+                          <p className="truncate text-[0.95rem] font-semibold text-white">
+                            {a.name}
+                          </p>
+                          <p className="truncate text-[0.8rem] font-light text-white/65">
+                            {t.title}
+                          </p>
                         </div>
                         <span className="shrink-0 text-sm font-semibold text-nxe-green-bright">
                           {a.points} G

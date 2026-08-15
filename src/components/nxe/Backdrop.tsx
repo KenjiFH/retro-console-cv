@@ -50,7 +50,8 @@ export function Backdrop() {
       <div
         className="absolute inset-x-[-20%] bottom-[34%] h-[26vh] rounded-[100%]"
         style={{
-          background: "radial-gradient(50% 100% at 50% 100%, oklch(0.9 0 0 / 0.35), transparent 70%)",
+          background:
+            "radial-gradient(50% 100% at 50% 100%, oklch(0.9 0 0 / 0.35), transparent 70%)",
         }}
       />
     </div>
