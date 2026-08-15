@@ -32,9 +32,6 @@ export type Tile = {
   game?: GameCard;
 };
 
-import coverApexiel from "@/assets/work-apexiel.jpg";
-import coverUw from "@/assets/work-uw.jpg";
-import coverSps from "@/assets/work-sps.jpg";
 
 export type Category = {
   id: string;
