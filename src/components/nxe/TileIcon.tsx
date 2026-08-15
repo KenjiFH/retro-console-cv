@@ -1,6 +1,7 @@
 import {
   Award,
   Bot,
+  Brain,
   Briefcase,
   Database,
   FlaskConical,
@@ -18,6 +19,7 @@ import {
 const map: Record<string, LucideIcon> = {
   Award,
   Bot,
+  Brain,
   Briefcase,
   Database,
   FlaskConical,
