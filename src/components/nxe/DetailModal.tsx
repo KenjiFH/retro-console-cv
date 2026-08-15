@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
+import { GameDetail } from "./GameDetail";
 
 export function DetailModal({ tile, onClose }: { tile: Tile | null; onClose: () => void }) {
   return (
@@ -33,59 +34,65 @@ export function DetailModal({ tile, onClose }: { tile: Tile | null; onClose: () 
                 "linear-gradient(180deg, oklch(0.28 0.03 150 / 0.97), oklch(0.18 0.02 160 / 0.97))",
             }}
           >
-            <div
-              className="flex items-start gap-5 border-b border-white/15 p-6"
-              style={{
-                background:
-                  "linear-gradient(180deg, oklch(0.85 0.17 130 / 0.35), transparent)",
-              }}
-            >
-              <div className="tile-face grid size-20 shrink-0 place-items-center rounded-[8px]">
-                <TileIcon name={tile.icon} size={44} />
-              </div>
-              <div className="min-w-0">
-                <h2 className="text-shadow-nxe text-2xl font-semibold text-white sm:text-3xl">
-                  {tile.title}
-                </h2>
-                <p className="text-nxe-green-bright">{tile.subtitle}</p>
-                {tile.meta && <p className="mt-1 text-sm text-white/60">{tile.meta}</p>}
-              </div>
-            </div>
-
-            <div className="space-y-5 p-6">
-              <p className="text-[1.02rem] font-light leading-relaxed text-white/85">{tile.blurb}</p>
-              <ul className="space-y-3">
-                {tile.bullets.map((b) => (
-                  <li key={b} className="flex gap-3 text-[0.95rem] font-light text-white/80">
-                    <span className="mt-[0.55rem] size-1.5 shrink-0 bg-nxe-green-bright" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-              {tile.tags && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {tile.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-light text-white/80"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              )}
-              {tile.link && (
-                <a
-                  href={tile.link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="tile-face inline-flex items-center gap-2 rounded-[8px] px-5 py-2.5 text-sm font-semibold text-white"
+            {tile.game ? (
+              <GameDetail tile={tile} />
+            ) : (
+              <>
+                <div
+                  className="flex items-start gap-5 border-b border-white/15 p-6"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, oklch(0.85 0.17 130 / 0.35), transparent)",
+                  }}
                 >
-                  {tile.link.label}
-                  <ExternalLink size={16} />
-                </a>
-              )}
-            </div>
+                  <div className="tile-face grid size-20 shrink-0 place-items-center rounded-[8px]">
+                    <TileIcon name={tile.icon} size={44} />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="text-shadow-nxe text-2xl font-semibold text-white sm:text-3xl">
+                      {tile.title}
+                    </h2>
+                    <p className="text-nxe-green-bright">{tile.subtitle}</p>
+                    {tile.meta && <p className="mt-1 text-sm text-white/60">{tile.meta}</p>}
+                  </div>
+                </div>
+
+                <div className="space-y-5 p-6">
+                  <p className="text-[1.02rem] font-light leading-relaxed text-white/85">{tile.blurb}</p>
+                  <ul className="space-y-3">
+                    {tile.bullets.map((b) => (
+                      <li key={b} className="flex gap-3 text-[0.95rem] font-light text-white/80">
+                        <span className="mt-[0.55rem] size-1.5 shrink-0 bg-nxe-green-bright" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {tile.tags && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {tile.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-light text-white/80"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {tile.link && (
+                    <a
+                      href={tile.link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="tile-face inline-flex items-center gap-2 rounded-[8px] px-5 py-2.5 text-sm font-semibold text-white"
+                    >
+                      {tile.link.label}
+                      <ExternalLink size={16} />
+                    </a>
+                  )}
+                </div>
+              </>
+            )}
           </motion.div>
         </motion.div>
       )}
