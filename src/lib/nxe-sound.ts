@@ -77,5 +77,15 @@ export function playNxe(kind: Kind) {
     case "back":
       blip(ac, { freq: 420, to: 200, dur: 0.16, gain: 0.07, type: "triangle" });
       break;
+    case "achievement": {
+      // Two-note rising chime with a shimmer tail (NXE "achievement unlocked").
+      const notes = [784, 1046.5, 1568];
+      notes.forEach((f, i) => {
+        blip(ac, { freq: f, dur: 0.5, gain: 0.075, type: "sine", delay: i * 0.09 });
+        blip(ac, { freq: f * 2, dur: 0.35, gain: 0.025, type: "triangle", delay: i * 0.09 });
+      });
+      noise(ac, 0.3, 0.015, 5200);
+      break;
+    }
   }
 }
