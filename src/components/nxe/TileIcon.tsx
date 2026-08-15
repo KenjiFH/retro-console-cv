@@ -22,7 +22,6 @@ const map: Record<string, LucideIcon> = {
   Database,
   FlaskConical,
   Github,
-  Github,
   GraduationCap,
   HeartHandshake,
   Layers,
