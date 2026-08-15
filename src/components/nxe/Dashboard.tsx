@@ -10,7 +10,7 @@ import { TileDeck } from "./TileDeck";
 import { DetailModal } from "./DetailModal";
 import { HintBar } from "./HintBar";
 import { GamerCard } from "./GamerCard";
-import { AvatarWrapper } from "./AvatarWrapper";
+import { ProfileModal } from "./ProfileModal";
 import { AchievementToast, type AchievementPopup, type ToastCorner } from "./AchievementToast";
 
 export function Dashboard() {
@@ -18,6 +18,7 @@ export function Dashboard() {
   const [tileIndex, setTileIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [booted, setBooted] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const isMobile = useIsMobile();
 
   const category = categories[catIndex]!;
@@ -140,8 +141,6 @@ export function Dashboard() {
     };
   }, []);
 
-  const avatarX = (isMobile ? 120 : 210) + (isMobile ? 150 : 300);
-
   return (
     <motion.main
       initial={{ opacity: 0 }}
@@ -164,7 +163,12 @@ export function Dashboard() {
             }}
           />
         </div>
-        <GamerCard />
+        <GamerCard
+          onClick={() => {
+            playNxe("select");
+            setProfileOpen(true);
+          }}
+        />
       </header>
 
       <section className="absolute inset-x-0 bottom-[16%] z-30 px-6 sm:px-10">
@@ -188,7 +192,6 @@ export function Dashboard() {
               />
             </motion.div>
           </AnimatePresence>
-          <AvatarWrapper x={avatarX} />
         </div>
 
         <div className="relative z-40 mt-10 max-w-md">
@@ -207,6 +210,14 @@ export function Dashboard() {
           XBOX
         </div>
       </footer>
+
+      <ProfileModal
+        open={profileOpen}
+        onClose={() => {
+          playNxe("back");
+          setProfileOpen(false);
+        }}
+      />
 
       <DetailModal tile={open ? activeTile : null} onClose={() => setOpen(false)} />
 
