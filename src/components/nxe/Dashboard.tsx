@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { categories } from "@/data/portfolio";
 import { playNxe } from "@/lib/nxe-sound";
@@ -11,6 +11,7 @@ import { DetailModal } from "./DetailModal";
 import { HintBar } from "./HintBar";
 import { GamerCard } from "./GamerCard";
 import { AvatarWrapper } from "./AvatarWrapper";
+import { AchievementToast, type AchievementPopup, type ToastCorner } from "./AchievementToast";
 
 export function Dashboard() {
   const [catIndex, setCatIndex] = useState(0);
@@ -27,6 +28,33 @@ export function Dashboard() {
     const t = setTimeout(() => setBooted(true), 60);
     return () => clearTimeout(t);
   }, []);
+
+  // --- Achievement popups: fire the instant a tile is viewed for the first time.
+  const toastCorner: ToastCorner = "bottom-right";
+  const viewed = useRef<Set<string>>(new Set());
+  const [popup, setPopup] = useState<AchievementPopup | null>(null);
+  const popupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (popupTimer.current) clearTimeout(popupTimer.current);
+  }, []);
+
+  const openTile = useCallback(() => {
+    playNxe("select");
+    setOpen(true);
+    const tile = tiles[Math.min(tileIndex, tiles.length - 1)]!;
+    if (viewed.current.has(tile.id)) return;
+    viewed.current.add(tile.id);
+    playNxe("achievement");
+    setPopup({
+      id: `${tile.id}-${Date.now()}`,
+      name: `Viewed "${tile.title}"`,
+      points: tile.game ? 20 : 10,
+    });
+    if (popupTimer.current) clearTimeout(popupTimer.current);
+    popupTimer.current = setTimeout(() => setPopup(null), 4500);
+  }, [tileIndex, tiles]);
+
 
   const act = useCallback(
     (action: PadAction) => {
@@ -69,14 +97,13 @@ export function Dashboard() {
           });
           break;
         case "a":
-          playNxe("select");
-          setOpen(true);
+          openTile();
           break;
         case "b":
           break;
       }
     },
-    [open, tiles.length],
+    [open, tiles.length, openTile],
   );
 
   useGamepad(act);
@@ -157,10 +184,7 @@ export function Dashboard() {
                   playNxe("snap");
                   setTileIndex(i);
                 }}
-                onOpen={() => {
-                  playNxe("select");
-                  setOpen(true);
-                }}
+                onOpen={openTile}
               />
             </motion.div>
           </AnimatePresence>
@@ -185,6 +209,8 @@ export function Dashboard() {
       </footer>
 
       <DetailModal tile={open ? activeTile : null} onClose={() => setOpen(false)} />
+
+      <AchievementToast popup={popup} corner={toastCorner} />
     </motion.main>
   );
 }
