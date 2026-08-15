@@ -1,3 +1,20 @@
+export type Achievement = {
+  name: string;
+  desc: string;
+  points: number;
+  unlocked: boolean;
+};
+
+export type GameCard = {
+  cover: string;
+  publisher: string;
+  released: string;
+  players: string;
+  rating: number;
+  gamerscore: { earned: number; total: number };
+  achievements: Achievement[];
+};
+
 export type Tile = {
   id: string;
   icon: string;
@@ -8,7 +25,12 @@ export type Tile = {
   bullets: string[];
   tags?: string[];
   link?: { label: string; href: string };
+  game?: GameCard;
 };
+
+import coverApexiel from "@/assets/work-apexiel.jpg";
+import coverUw from "@/assets/work-uw.jpg";
+import coverSps from "@/assets/work-sps.jpg";
 
 export type Category = {
   id: string;
