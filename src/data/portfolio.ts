@@ -45,11 +45,25 @@ export const categories: Category[] = [
     label: "About Me",
     tiles: [
       {
-        id: "edu",
+        id: "overview",
+        icon: "User",
+        title: "Kenji Fahselt",
+        subtitle: "Technical Product Manager · Builder",
+        blurb:
+          "I work where product management meets engineering: user research to validate the problem, prototypes to prove feasibility, and shipped systems that hold up in production.",
+        bullets: [
+          "Ships MVPs on aggressive timelines — 8 weeks from concept to launch",
+          "Comfortable presenting technical findings to executives and NASA sponsors",
+          "Upskills fast: SwiftUI in 2 weeks, ROS2 in 2 weeks",
+          "Based in Seattle, WA · Kenjif3@uw.edu",
+        ],
+        tags: ["Product", "Cloud", "iOS", "Research"],
+      },
+      {
+        id: "education",
         icon: "GraduationCap",
-        title: "Applied Computing & Data Analytics",
+        title: "Education",
         subtitle: "University of Washington Bothell",
-        meta: "B.S. — June 2027 · GPA 3.6",
         blurb:
           "Applied Computing student in Computing and Software Systems, focused on the seam between product strategy and shipped software.",
         bullets: [
@@ -57,35 +71,33 @@ export const categories: Category[] = [
           "University of Washington Bothell · GPA 3.6",
           "Expected graduation June 2027",
         ],
-        tags: ["Seattle, WA", "Kenjif3@uw.edu"],
+        tags: ["B.S.", "GPA 3.6", "2027"],
       },
       {
-        id: "profile",
-        icon: "User",
-        title: "Kenji Fahselt",
-        subtitle: "Technical Product Manager · Builder",
-        meta: "Seattle, WA",
+        id: "skills",
+        icon: "Brain",
+        title: "Skills",
+        subtitle: "Engineering & Delivery Toolkit",
         blurb:
-          "I work where product management meets engineering: user research to validate the problem, prototypes to prove feasibility, and shipped systems that hold up in production.",
+          "A hands-on toolkit spanning delivery process, cloud AI platforms, and software engineering.",
         bullets: [
-          "Ships MVPs on aggressive timelines — 8 weeks from concept to launch",
-          "Comfortable presenting technical findings to executives and NASA sponsors",
-          "Upskills fast: SwiftUI in 2 weeks, ROS2 in 2 weeks",
-        ],
-        tags: ["Product", "Cloud", "iOS", "Research"],
-      },
-      {
-        id: "certs",
-        icon: "Award",
-        title: "Certifications & Toolkit",
-        subtitle: "Microsoft Certified: Azure AI Fundamentals",
-        meta: "Agile · SDLC · Cloud",
-        blurb:
-          "A working toolkit spanning delivery process, cloud AI platforms, and hands-on engineering.",
-        bullets: [
-          "Business & Delivery: Agile/Scrum, Jira, Figma, Miro, Trello, Git, Xcode",
+          "Product & Delivery: Agile/Scrum, Jira, Figma, Miro, Trello, Git, Xcode",
           "AI, Data & Cloud: Azure OpenAI, Azure AI Foundry, App Service, LangChain, LangSmith, RAG, Vector DBs, ETL, PyTorch",
           "Languages: Python, Swift (SwiftUI), SQL, Java, C++, React, JavaScript, HTML/CSS",
+        ],
+        tags: ["Azure", "SwiftUI", "Python"],
+      },
+      {
+        id: "certifications",
+        icon: "Award",
+        title: "Certifications",
+        subtitle: "Microsoft Certified: Azure AI Fundamentals",
+        blurb:
+          "Formal credentials and ongoing learning that back the work I ship.",
+        bullets: [
+          "Microsoft Certified: Azure AI Fundamentals",
+          "Agile/Scrum delivery practice",
+          "Continuous upskilling in cloud AI, mobile, and systems engineering",
         ],
         tags: ["Azure AI Fundamentals"],
       },

@@ -194,12 +194,6 @@ export function Dashboard() {
           </AnimatePresence>
         </div>
 
-        <div className="relative z-40 mt-10 max-w-md">
-          <p className="text-shadow-nxe text-sm font-light text-white/70">{activeTile.meta}</p>
-          <p className="text-shadow-nxe text-sm font-light text-white/50">
-            {tileIndex + 1} of {tiles.length}
-          </p>
-        </div>
       </section>
 
       <footer className="absolute inset-x-0 bottom-0 z-40 flex items-center p-6 sm:p-10">
