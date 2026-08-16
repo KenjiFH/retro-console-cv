@@ -17,7 +17,7 @@ function BadgeArt({
 }) {
   return (
     <span
-      className={`relative flex items-center justify-center rounded-full border p-[18%] ${
+      className={`relative flex items-center justify-center rounded-full border ${
         skill.unlocked
           ? "border-white/35 bg-[radial-gradient(circle_at_30%_25%,oklch(0.95_0.16_130/0.55),oklch(0.35_0.06_155/0.9))] shadow-[inset_0_1px_0_oklch(1_0_0/0.5),0_6px_14px_-6px_oklch(0.15_0.03_150/0.9)]"
           : "border-white/15 bg-black/40"
@@ -26,7 +26,7 @@ function BadgeArt({
       <img
         src={iconUrl(skill.iconSlug)}
         alt={skill.name}
-        className={`block h-full w-full min-w-0 flex-1 object-contain ${
+        className={`block h-[64%] w-[64%] object-contain ${
           skill.unlocked ? "drop-shadow-[0_1px_2px_oklch(0.15_0.03_150/0.8)]" : "opacity-30 grayscale"
         }`}
       />
