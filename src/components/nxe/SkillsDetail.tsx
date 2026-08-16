@@ -67,25 +67,25 @@ function BadgeTile({
       }}
       aria-label={skill.unlocked ? skill.name : `Locked: ${skill.name}`}
       title={skill.name}
-      className={`group relative grid aspect-square place-items-center rounded-[6px] border p-2 transition-all hover:scale-[1.06] ${
+      className={`group relative flex flex-col items-center gap-2 rounded-[6px] border p-2 transition-all hover:scale-[1.06] ${
         skill.unlocked
           ? "border-white/25 bg-white/10 hover:border-nxe-green-bright"
           : "border-white/10 bg-white/[0.04]"
       }`}
     >
-      <img
-        src={badgeArt}
-        alt=""
-        loading="lazy"
-        width={512}
-        height={512}
-        className={`size-full object-contain transition ${
-          skill.unlocked ? "" : "opacity-30 grayscale"
+      <span className="relative grid w-full place-items-center">
+        <BadgeArt skill={skill} className="size-full max-w-[4.5rem] aspect-square" />
+        {!skill.unlocked && (
+          <Lock size={16} className="absolute text-white/70 drop-shadow" />
+        )}
+      </span>
+      <span
+        className={`line-clamp-2 text-center text-[0.66rem] leading-tight ${
+          skill.unlocked ? "text-white/85" : "text-white/45"
         }`}
-      />
-      {!skill.unlocked && (
-        <Lock size={16} className="absolute text-white/70 drop-shadow" />
-      )}
+      >
+        {skill.name}
+      </span>
     </button>
   );
 }
