@@ -156,16 +156,7 @@ export function SkillsDetail({ tile }: { tile: Tile }) {
                 <ArrowLeft size={15} /> All skills
               </button>
               <div className="flex flex-col items-center gap-5 rounded-[8px] border border-white/20 bg-white/[0.06] p-6 text-center sm:flex-row sm:text-left">
-                <img
-                  src={badgeArt}
-                  alt=""
-                  loading="lazy"
-                  width={512}
-                  height={512}
-                  className={`size-28 shrink-0 object-contain ${
-                    selected.unlocked ? "" : "opacity-30 grayscale"
-                  }`}
-                />
+                <BadgeArt skill={selected} className="size-28 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs uppercase tracking-widest text-white/55">{selected.group}</p>
                   <h3 className="text-xl font-semibold text-white">{selected.name}</h3>
