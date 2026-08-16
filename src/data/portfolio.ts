@@ -39,6 +39,22 @@ export type GameCard = {
 };
 
 
+export type Course = {
+  code: string;
+  title: string;
+  summary: string;
+  lang?: string;
+};
+
+export type Study = {
+  degree: string;
+  minor: string;
+  school: string;
+  gpa: string;
+  graduation: string;
+  courses: Course[];
+};
+
 export type Tile = {
   id: string;
   icon: string;
@@ -50,6 +66,7 @@ export type Tile = {
   tags?: string[];
   link?: { label: string; href: string };
   game?: GameCard;
+  study?: Study;
 };
 
 
