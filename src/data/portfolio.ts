@@ -1,12 +1,29 @@
 import coverApexiel from "@/assets/work-apexiel.jpg";
 import coverUw from "@/assets/work-uw.jpg";
 import coverSps from "@/assets/work-sps.jpg";
+import rxDemo from "@/assets/rx-demo.mp4.asset.json";
+import rxPoster from "@/assets/rx-poster.jpg.asset.json";
+import rxMockup from "@/assets/rx-mockup.png.asset.json";
+import rxSlide1 from "@/assets/rx-slide-1.jpg.asset.json";
+import rxSlide2 from "@/assets/rx-slide-2.jpg.asset.json";
+import rxSlide3 from "@/assets/rx-slide-3.jpg.asset.json";
+import rxSlide4 from "@/assets/rx-slide-4.jpg.asset.json";
+import rxSlide5 from "@/assets/rx-slide-5.jpg.asset.json";
+import rxSlide6 from "@/assets/rx-slide-6.jpg.asset.json";
+import rxSlide7 from "@/assets/rx-slide-7.jpg.asset.json";
+import rxSlide8 from "@/assets/rx-slide-8.jpg.asset.json";
+import rxSlide9 from "@/assets/rx-slide-9.jpg.asset.json";
 
 export type Achievement = {
   name: string;
   desc: string;
   points: number;
   unlocked: boolean;
+};
+
+export type MediaItem = {
+  src: string;
+  caption: string;
 };
 
 export type GameCard = {
@@ -17,7 +34,10 @@ export type GameCard = {
   rating: number;
   gamerscore: { earned: number; total: number };
   achievements: Achievement[];
+  trailer?: { src: string; poster: string; label: string };
+  media?: MediaItem[];
 };
+
 
 export type Tile = {
   id: string;
