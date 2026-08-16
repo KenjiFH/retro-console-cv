@@ -167,8 +167,20 @@ export function Dashboard() {
           onClick={() => {
             playNxe("select");
             setProfileOpen(true);
+            if (!viewed.current.has("profile")) {
+              viewed.current.add("profile");
+              playNxe("achievement");
+              setPopup({
+                id: `profile-${Date.now()}`,
+                name: 'Unlocked "Gamer Profile"',
+                points: 15,
+              });
+              if (popupTimer.current) clearTimeout(popupTimer.current);
+              popupTimer.current = setTimeout(() => setPopup(null), 4500);
+            }
           }}
         />
+
       </header>
 
       <section className="absolute inset-x-0 bottom-[16%] z-30 px-6 sm:px-10">
