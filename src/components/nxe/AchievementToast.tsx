@@ -82,15 +82,6 @@ export function AchievementToast({
               </p>
             </div>
           </motion.div>
-            <div className="relative min-w-0">
-              <p className="text-shadow-nxe text-[0.7rem] font-semibold uppercase tracking-widest text-white/70">
-                Achievement Unlocked
-              </p>
-              <p className="truncate text-[0.95rem] font-semibold text-white">
-                {popup.points} G &mdash; {popup.name}
-              </p>
-            </div>
-          </motion.div>
         )}
       </AnimatePresence>
     </div>
