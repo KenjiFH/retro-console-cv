@@ -23,7 +23,9 @@ function Stars({ rating }: { rating: number }) {
 
 export function GameDetail({ tile }: { tile: Tile }) {
   const game = tile.game!;
+  const [mediaIndex, setMediaIndex] = useState(0);
   const pct = Math.round((game.gamerscore.earned / game.gamerscore.total) * 100);
+
 
   return (
     <div>
@@ -94,6 +96,67 @@ export function GameDetail({ tile }: { tile: Tile }) {
           </p>
           <p className="text-[1.02rem] font-light leading-relaxed text-white/85">{tile.blurb}</p>
         </div>
+
+        {game.trailer && (
+          <div>
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/70">
+              <Play size={14} className="text-nxe-green-bright" />
+              Trailer
+            </p>
+            <div className="overflow-hidden rounded-[8px] border border-white/20 bg-black/50">
+              <video
+                src={game.trailer.src}
+                poster={game.trailer.poster}
+                controls
+                playsInline
+                preload="none"
+                className="max-h-[60vh] w-full bg-black object-contain"
+              />
+              <p className="border-t border-white/10 px-4 py-2 text-xs font-light text-white/65">
+                {game.trailer.label}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {game.media && game.media.length > 0 && (
+          <div>
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/70">
+              <Images size={14} className="text-nxe-green-bright" />
+              Media
+            </p>
+            <div className="overflow-hidden rounded-[8px] border border-white/20 bg-black/40">
+              <img
+                src={game.media[mediaIndex]!.src}
+                alt={game.media[mediaIndex]!.caption}
+                loading="lazy"
+                className="max-h-[55vh] w-full bg-black/60 object-contain"
+              />
+              <p className="border-t border-white/10 px-4 py-2 text-xs font-light text-white/65">
+                {game.media[mediaIndex]!.caption} · {mediaIndex + 1} / {game.media.length}
+              </p>
+            </div>
+            <div className="scrollbar-nxe mt-3 flex gap-2 overflow-x-auto pb-1">
+              {game.media.map((m, i) => (
+                <button
+                  key={m.src}
+                  type="button"
+                  onClick={() => setMediaIndex(i)}
+                  aria-label={m.caption}
+                  className={`h-14 w-24 shrink-0 overflow-hidden rounded-[4px] border transition-all ${
+                    i === mediaIndex
+                      ? "border-nxe-green-bright shadow-[0_0_14px_oklch(0.85_0.17_130/0.6)]"
+                      : "border-white/15 opacity-60 hover:opacity-100"
+                  }`}
+                >
+                  <img src={m.src} alt="" loading="lazy" className="size-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+
 
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-white/70">
