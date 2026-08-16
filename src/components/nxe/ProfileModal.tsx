@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Trophy, Star, Gamepad2, X, User, BarChart3 } from "lucide-react";
-import gamerpic from "@/assets/gamerpic.jpg";
+import avatarAsset from "@/assets/avatar.jpg.asset.json";
+const gamerpic = avatarAsset.url;
 import { categories } from "@/data/portfolio";
 import { playNxe } from "@/lib/nxe-sound";
 
