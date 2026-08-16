@@ -62,6 +62,8 @@ export type SkillBadge = {
   points: number;
   unlocked: boolean;
   group: string;
+  /** simple-icons slug rendered from cdn.simpleicons.org */
+  iconSlug: string;
 };
 
 export type Tile = {
