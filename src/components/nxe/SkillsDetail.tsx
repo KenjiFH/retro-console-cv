@@ -2,8 +2,38 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Brain, Lock, ArrowLeft } from "lucide-react";
 import type { SkillBadge, Tile } from "@/data/portfolio";
-import badgeArt from "@/assets/badge-placeholder.png";
 import { playNxe } from "@/lib/nxe-sound";
+
+function iconUrl(slug: string) {
+  return slug.startsWith("http") ? slug : `https://cdn.simpleicons.org/${slug}/white`;
+}
+
+function BadgeArt({
+  skill,
+  className = "",
+}: {
+  skill: SkillBadge;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`relative grid place-items-center rounded-full border p-[18%] ${
+        skill.unlocked
+          ? "border-white/35 bg-[radial-gradient(circle_at_30%_25%,oklch(0.95_0.16_130/0.55),oklch(0.35_0.06_155/0.9))] shadow-[inset_0_1px_0_oklch(1_0_0/0.5),0_6px_14px_-6px_oklch(0.15_0.03_150/0.9)]"
+          : "border-white/15 bg-black/40"
+      } ${className}`}
+    >
+      <img
+        src={iconUrl(skill.iconSlug)}
+        alt=""
+        loading="lazy"
+        className={`size-full object-contain ${
+          skill.unlocked ? "drop-shadow-[0_1px_2px_oklch(0.15_0.03_150/0.8)]" : "opacity-30 grayscale"
+        }`}
+      />
+    </span>
+  );
+}
 
 function Bar({ value, max }: { value: number; max: number }) {
   const pct = max === 0 ? 0 : Math.round((value / max) * 100);
