@@ -55,6 +55,15 @@ export type Study = {
   courses: Course[];
 };
 
+export type SkillBadge = {
+  id: string;
+  name: string;
+  desc: string;
+  points: number;
+  unlocked: boolean;
+  group: string;
+};
+
 export type Tile = {
   id: string;
   icon: string;
@@ -67,6 +76,7 @@ export type Tile = {
   link?: { label: string; href: string };
   game?: GameCard;
   study?: Study;
+  skills?: SkillBadge[];
 };
 
 
