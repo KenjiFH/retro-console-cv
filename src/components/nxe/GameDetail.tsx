@@ -1,5 +1,7 @@
-import { Star, Trophy, Users, CalendarDays, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { Star, Trophy, Users, CalendarDays, ExternalLink, Play, Images } from "lucide-react";
 import type { Tile } from "@/data/portfolio";
+
 
 function Stars({ rating }: { rating: number }) {
   return (
