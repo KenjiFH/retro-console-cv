@@ -157,6 +157,24 @@ export const categories: Category[] = [
             { name: "Chart Topper", desc: "Wired MapKit routes into a SwiftUI Charts engine.", points: 250, unlocked: true },
             { name: "App Store Launch", desc: "Take the tracker to public release.", points: 150, unlocked: false },
           ],
+          trailer: {
+            src: rxDemo.url,
+            poster: rxPoster.url,
+            label: "RX Telemetry — MVP demo",
+          },
+          media: [
+            { src: rxMockup.url, caption: "Flow mockup — session, lap record & comparison screens" },
+            { src: rxSlide1.url, caption: "Final report — title" },
+            { src: rxSlide2.url, caption: "Final report — slide 2" },
+            { src: rxSlide3.url, caption: "Final report — slide 3" },
+            { src: rxSlide4.url, caption: "Final report — slide 4" },
+            { src: rxSlide5.url, caption: "Final report — slide 5" },
+            { src: rxSlide6.url, caption: "Final report — slide 6" },
+            { src: rxSlide7.url, caption: "Final report — slide 7" },
+            { src: rxSlide8.url, caption: "Final report — slide 8" },
+            { src: rxSlide9.url, caption: "Final report — slide 9" },
+          ],
+
         },
       },
       {
