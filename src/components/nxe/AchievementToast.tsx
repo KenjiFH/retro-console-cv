@@ -1,5 +1,4 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Trophy } from "lucide-react";
 
 export type AchievementPopup = {
   id: string;
@@ -37,10 +36,10 @@ export function AchievementToast({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: fromLeft ? -40 : 40, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="relative flex w-[min(20rem,80vw)] items-center gap-3 overflow-hidden rounded-[10px] border border-white/25 px-3 py-2.5 shadow-[0_18px_40px_-12px_oklch(0.15_0.03_150/0.9)]"
+            className="relative flex items-center gap-3 overflow-hidden rounded-full border border-white/25 py-1.5 pl-1.5 pr-6 shadow-[0_18px_40px_-12px_oklch(0.15_0.03_150/0.9)]"
             style={{
               background:
-                "linear-gradient(180deg, oklch(0.32 0.03 150 / 0.97), oklch(0.16 0.02 160 / 0.97))",
+                "linear-gradient(180deg, oklch(0.55 0.01 150 / 0.97), oklch(0.24 0.01 160 / 0.97))",
             }}
           >
             <motion.span
@@ -57,16 +56,29 @@ export function AchievementToast({
               initial={{ scale: 0.4, rotate: -25 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 500, damping: 18, delay: 0.05 }}
-              className="tile-face grid size-11 shrink-0 place-items-center rounded-full"
+              className="relative grid size-12 shrink-0 place-items-center rounded-full border border-white/40"
+              style={{
+                background:
+                  "radial-gradient(circle at 32% 26%, oklch(0.98 0.02 150), oklch(0.72 0.02 155) 45%, oklch(0.38 0.01 155))",
+              }}
             >
-              <Trophy size={20} className="text-white" />
+              <span
+                className="grid size-8 place-items-center rounded-full shadow-[inset_0_1px_2px_oklch(1_0_0/0.6)]"
+                style={{
+                  background:
+                    "radial-gradient(circle at 34% 28%, oklch(0.96 0.2 130), oklch(0.62 0.2 142) 60%, oklch(0.42 0.14 150))",
+                }}
+              >
+                <span className="block h-[1.6rem] w-[0.28rem] rounded-full bg-white/85 [clip-path:polygon(50%_0,100%_100%,0_100%)] rotate-[24deg]" />
+                <span className="absolute block h-[1.6rem] w-[0.28rem] rounded-full bg-white/85 [clip-path:polygon(50%_0,100%_100%,0_100%)] -rotate-[24deg]" />
+              </span>
             </motion.div>
-            <div className="relative min-w-0">
-              <p className="text-shadow-nxe text-[0.7rem] font-semibold uppercase tracking-widest text-white/70">
-                Achievement Unlocked
+            <div className="relative">
+              <p className="text-shadow-nxe whitespace-nowrap text-[1.05rem] font-semibold leading-tight text-white">
+                Achievement unlocked
               </p>
-              <p className="truncate text-[0.95rem] font-semibold text-white">
-                {popup.points} G &mdash; {popup.name}
+              <p className="whitespace-nowrap text-[1.05rem] font-semibold leading-tight text-white">
+                {popup.points}G - {popup.name}
               </p>
             </div>
           </motion.div>

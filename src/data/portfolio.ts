@@ -62,6 +62,8 @@ export type SkillBadge = {
   points: number;
   unlocked: boolean;
   group: string;
+  /** simple-icons slug rendered from cdn.simpleicons.org */
+  iconSlug: string;
 };
 
 export type Tile = {
@@ -182,24 +184,24 @@ export const categories: Category[] = [
         ],
         tags: ["Azure", "SwiftUI", "Python"],
         skills: [
-          { id: "python-patron", name: "Python Patron", desc: "Shipped production Python for data pipelines, ETL and ML tooling.", points: 50, unlocked: true, group: "Languages" },
-          { id: "swift-striker", name: "Swift Striker", desc: "Built SwiftUI apps with MapKit and Charts from concept to demo.", points: 50, unlocked: true, group: "Languages" },
-          { id: "query-crafter", name: "Query Crafter", desc: "Modeled and queried relational data with SQL for analytics work.", points: 30, unlocked: true, group: "Languages" },
-          { id: "pointer-pilot", name: "Pointer Pilot", desc: "Implemented data structures and algorithms in C++ (CSS 342/343).", points: 40, unlocked: true, group: "Languages" },
-          { id: "java-journeyman", name: "Java Journeyman", desc: "Object-oriented coursework and projects delivered in Java.", points: 30, unlocked: true, group: "Languages" },
-          { id: "component-composer", name: "Component Composer", desc: "Built React interfaces with TypeScript, HTML and CSS.", points: 30, unlocked: true, group: "Languages" },
-          { id: "azure-architect", name: "Azure Architect", desc: "Deployed Azure OpenAI, AI Foundry and App Service workloads.", points: 60, unlocked: true, group: "AI, Data & Cloud" },
-          { id: "chain-reaction", name: "Chain Reaction", desc: "Orchestrated LLM apps with LangChain and traced them in LangSmith.", points: 50, unlocked: true, group: "AI, Data & Cloud" },
-          { id: "retrieval-ranger", name: "Retrieval Ranger", desc: "Designed RAG pipelines backed by vector databases.", points: 50, unlocked: true, group: "AI, Data & Cloud" },
-          { id: "tensor-tamer", name: "Tensor Tamer", desc: "Trained and evaluated PyTorch models for object detection.", points: 60, unlocked: true, group: "AI, Data & Cloud" },
-          { id: "pipeline-plumber", name: "Pipeline Plumber", desc: "Built ETL flows that turned raw telemetry into usable metrics.", points: 40, unlocked: true, group: "AI, Data & Cloud" },
-          { id: "sprint-sergeant", name: "Sprint Sergeant", desc: "Ran Agile/Scrum ceremonies and sprint planning in Jira.", points: 50, unlocked: true, group: "Product & Delivery" },
-          { id: "figma-forger", name: "Figma Forger", desc: "Prototyped flows and mockups in Figma and Miro.", points: 30, unlocked: true, group: "Product & Delivery" },
-          { id: "merge-master", name: "Merge Master", desc: "Managed branching, reviews and releases with Git.", points: 30, unlocked: true, group: "Product & Delivery" },
-          { id: "xcode-explorer", name: "Xcode Explorer", desc: "Shipped and profiled iOS builds through Xcode.", points: 30, unlocked: true, group: "Product & Delivery" },
-          { id: "kubernetes-cadet", name: "Kubernetes Cadet", desc: "Run a containerized service on an orchestrated cluster.", points: 70, unlocked: false, group: "AI, Data & Cloud" },
-          { id: "rust-rookie", name: "Rust Rookie", desc: "Ship a systems-level project written in Rust.", points: 70, unlocked: false, group: "Languages" },
-          { id: "pm-prodigy", name: "PM Prodigy", desc: "Lead a full product from discovery to public launch.", points: 100, unlocked: false, group: "Product & Delivery" },
+          { id: "python-patron", iconSlug: "python", name: "Python Patron", desc: "Shipped production Python for data pipelines, ETL and ML tooling.", points: 50, unlocked: true, group: "Languages" },
+          { id: "swift-striker", iconSlug: "swift", name: "Swift Striker", desc: "Built SwiftUI apps with MapKit and Charts from concept to demo.", points: 50, unlocked: true, group: "Languages" },
+          { id: "query-crafter", iconSlug: "postgresql", name: "Query Crafter", desc: "Modeled and queried relational data with SQL for analytics work.", points: 30, unlocked: true, group: "Languages" },
+          { id: "pointer-pilot", iconSlug: "cplusplus", name: "Pointer Pilot", desc: "Implemented data structures and algorithms in C++ (CSS 342/343).", points: 40, unlocked: true, group: "Languages" },
+          { id: "java-journeyman", iconSlug: "openjdk", name: "Java Journeyman", desc: "Object-oriented coursework and projects delivered in Java.", points: 30, unlocked: true, group: "Languages" },
+          { id: "component-composer", iconSlug: "react", name: "Component Composer", desc: "Built React interfaces with TypeScript, HTML and CSS.", points: 30, unlocked: true, group: "Languages" },
+          { id: "azure-architect", iconSlug: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg", name: "Azure Architect", desc: "Deployed Azure OpenAI, AI Foundry and App Service workloads.", points: 60, unlocked: true, group: "AI, Data & Cloud" },
+          { id: "chain-reaction", iconSlug: "langchain", name: "Chain Reaction", desc: "Orchestrated LLM apps with LangChain and traced them in LangSmith.", points: 50, unlocked: true, group: "AI, Data & Cloud" },
+          { id: "retrieval-ranger", iconSlug: "qdrant", name: "Retrieval Ranger", desc: "Designed RAG pipelines backed by vector databases.", points: 50, unlocked: true, group: "AI, Data & Cloud" },
+          { id: "tensor-tamer", iconSlug: "pytorch", name: "Tensor Tamer", desc: "Trained and evaluated PyTorch models for object detection.", points: 60, unlocked: true, group: "AI, Data & Cloud" },
+          { id: "pipeline-plumber", iconSlug: "apacheairflow", name: "Pipeline Plumber", desc: "Built ETL flows that turned raw telemetry into usable metrics.", points: 40, unlocked: true, group: "AI, Data & Cloud" },
+          { id: "sprint-sergeant", iconSlug: "jira", name: "Sprint Sergeant", desc: "Ran Agile/Scrum ceremonies and sprint planning in Jira.", points: 50, unlocked: true, group: "Product & Delivery" },
+          { id: "figma-forger", iconSlug: "figma", name: "Figma Forger", desc: "Prototyped flows and mockups in Figma and Miro.", points: 30, unlocked: true, group: "Product & Delivery" },
+          { id: "merge-master", iconSlug: "git", name: "Merge Master", desc: "Managed branching, reviews and releases with Git.", points: 30, unlocked: true, group: "Product & Delivery" },
+          { id: "xcode-explorer", iconSlug: "xcode", name: "Xcode Explorer", desc: "Shipped and profiled iOS builds through Xcode.", points: 30, unlocked: true, group: "Product & Delivery" },
+          { id: "kubernetes-cadet", iconSlug: "kubernetes", name: "Kubernetes Cadet", desc: "Run a containerized service on an orchestrated cluster.", points: 70, unlocked: false, group: "AI, Data & Cloud" },
+          { id: "rust-rookie", iconSlug: "rust", name: "Rust Rookie", desc: "Ship a systems-level project written in Rust.", points: 70, unlocked: false, group: "Languages" },
+          { id: "pm-prodigy", iconSlug: "notion", name: "PM Prodigy", desc: "Lead a full product from discovery to public launch.", points: 100, unlocked: false, group: "Product & Delivery" },
         ],
       },
       {

@@ -2,8 +2,38 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Brain, Lock, ArrowLeft } from "lucide-react";
 import type { SkillBadge, Tile } from "@/data/portfolio";
-import badgeArt from "@/assets/badge-placeholder.png";
 import { playNxe } from "@/lib/nxe-sound";
+
+function iconUrl(slug: string) {
+  return slug.startsWith("http") ? slug : `https://cdn.simpleicons.org/${slug}/white`;
+}
+
+function BadgeArt({
+  skill,
+  className = "",
+}: {
+  skill: SkillBadge;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`relative grid place-items-center rounded-full border p-[18%] ${
+        skill.unlocked
+          ? "border-white/35 bg-[radial-gradient(circle_at_30%_25%,oklch(0.95_0.16_130/0.55),oklch(0.35_0.06_155/0.9))] shadow-[inset_0_1px_0_oklch(1_0_0/0.5),0_6px_14px_-6px_oklch(0.15_0.03_150/0.9)]"
+          : "border-white/15 bg-black/40"
+      } ${className}`}
+    >
+      <img
+        src={iconUrl(skill.iconSlug)}
+        alt=""
+        loading="lazy"
+        className={`size-full object-contain ${
+          skill.unlocked ? "drop-shadow-[0_1px_2px_oklch(0.15_0.03_150/0.8)]" : "opacity-30 grayscale"
+        }`}
+      />
+    </span>
+  );
+}
 
 function Bar({ value, max }: { value: number; max: number }) {
   const pct = max === 0 ? 0 : Math.round((value / max) * 100);
@@ -37,25 +67,25 @@ function BadgeTile({
       }}
       aria-label={skill.unlocked ? skill.name : `Locked: ${skill.name}`}
       title={skill.name}
-      className={`group relative grid aspect-square place-items-center rounded-[6px] border p-2 transition-all hover:scale-[1.06] ${
+      className={`group relative flex flex-col items-center gap-2 rounded-[6px] border p-2 transition-all hover:scale-[1.06] ${
         skill.unlocked
           ? "border-white/25 bg-white/10 hover:border-nxe-green-bright"
           : "border-white/10 bg-white/[0.04]"
       }`}
     >
-      <img
-        src={badgeArt}
-        alt=""
-        loading="lazy"
-        width={512}
-        height={512}
-        className={`size-full object-contain transition ${
-          skill.unlocked ? "" : "opacity-30 grayscale"
+      <span className="relative grid w-full place-items-center">
+        <BadgeArt skill={skill} className="size-full max-w-[4.5rem] aspect-square" />
+        {!skill.unlocked && (
+          <Lock size={16} className="absolute text-white/70 drop-shadow" />
+        )}
+      </span>
+      <span
+        className={`line-clamp-2 text-center text-[0.66rem] leading-tight ${
+          skill.unlocked ? "text-white/85" : "text-white/45"
         }`}
-      />
-      {!skill.unlocked && (
-        <Lock size={16} className="absolute text-white/70 drop-shadow" />
-      )}
+      >
+        {skill.name}
+      </span>
     </button>
   );
 }
@@ -126,16 +156,7 @@ export function SkillsDetail({ tile }: { tile: Tile }) {
                 <ArrowLeft size={15} /> All skills
               </button>
               <div className="flex flex-col items-center gap-5 rounded-[8px] border border-white/20 bg-white/[0.06] p-6 text-center sm:flex-row sm:text-left">
-                <img
-                  src={badgeArt}
-                  alt=""
-                  loading="lazy"
-                  width={512}
-                  height={512}
-                  className={`size-28 shrink-0 object-contain ${
-                    selected.unlocked ? "" : "opacity-30 grayscale"
-                  }`}
-                />
+                <BadgeArt skill={selected} className="size-28 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs uppercase tracking-widest text-white/55">{selected.group}</p>
                   <h3 className="text-xl font-semibold text-white">{selected.name}</h3>
