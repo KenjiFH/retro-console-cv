@@ -45,13 +45,14 @@ export function Dashboard() {
     playNxe("select");
     setOpen(true);
     const tile = tiles[Math.min(tileIndex, tiles.length - 1)]!;
-    if (viewed.current.has(tile.id)) return;
+    // Only the Education card fires an unlock, and only the first time.
+    if (tile.id !== "education" || viewed.current.has(tile.id)) return;
     viewed.current.add(tile.id);
     playNxe("achievement");
     setPopup({
       id: `${tile.id}-${Date.now()}`,
-      name: `Viewed "${tile.title}"`,
-      points: tile.game ? 20 : 10,
+      name: 'Unlocked "Class Is In Session"',
+      points: 20,
     });
     if (popupTimer.current) clearTimeout(popupTimer.current);
     popupTimer.current = setTimeout(() => setPopup(null), 4500);

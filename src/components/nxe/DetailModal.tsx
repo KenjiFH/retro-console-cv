@@ -4,6 +4,7 @@ import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
 import { GameDetail } from "./GameDetail";
 import { EducationDetail } from "./EducationDetail";
+import { SkillsDetail } from "./SkillsDetail";
 
 export function DetailModal({ tile, onClose }: { tile: Tile | null; onClose: () => void }) {
   return (
@@ -39,6 +40,8 @@ export function DetailModal({ tile, onClose }: { tile: Tile | null; onClose: () 
               <GameDetail tile={tile} />
             ) : tile.study ? (
               <EducationDetail tile={tile} />
+            ) : tile.skills ? (
+              <SkillsDetail tile={tile} />
             ) : (
               <>
                 <div
