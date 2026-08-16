@@ -104,11 +104,59 @@ export const categories: Category[] = [
         blurb:
           "Applied Computing student in Computing and Software Systems, focused on the seam between product strategy and shipped software.",
         bullets: [
-          "B.S., Applied Computing — Computing and Software Systems",
-          "University of Washington Bothell · GPA 3.6",
-          "Expected graduation June 2027",
+          "Data structures & algorithm analysis implemented in C++ (CSS 342/343)",
+          "Software engineering lifecycle, QA, verification & testing (CSS 360)",
+          "Requirements capture, UML and system design for stakeholders (CSS 370)",
+          "Team leadership, decision-making and product/business strategy (CSS 350/371)",
         ],
-        tags: ["B.S.", "GPA 3.6", "2027"],
+        tags: ["B.S. Applied Computing", "Minor: Data Science", "GPA 3.6", "2027"],
+        study: {
+          degree: "B.S., Applied Computing — Computing and Software Systems",
+          minor: "Minor in Data Science",
+          school: "University of Washington Bothell",
+          gpa: "3.6",
+          graduation: "Expected June 2027",
+          courses: [
+            {
+              code: "CSS 342",
+              title: "Data Structures, Algorithms & Discrete Math I",
+              summary:
+                "Algorithm analysis, abstract data types and core data structures built with object-oriented programming.",
+              lang: "C++",
+            },
+            {
+              code: "CSS 343",
+              title: "Data Structures, Algorithms & Discrete Math II",
+              summary:
+                "Trees, heaps, priority queues, graphs and hash tables; design patterns, regular expressions and language modeling.",
+              lang: "C++",
+            },
+            {
+              code: "CSS 350",
+              title: "Management Principles for Computing Professionals",
+              summary:
+                "Team software project covering leadership, communication and decision-making in engineering teams.",
+            },
+            {
+              code: "CSS 360",
+              title: "Software Engineering",
+              summary:
+                "Lifecycle models, requirements specification, quality assurance, verification, testing and project planning.",
+            },
+            {
+              code: "CSS 370",
+              title: "Analysis and Design",
+              summary:
+                "Data, process and object modeling with UML use cases, class and sequence diagrams to communicate design.",
+            },
+            {
+              code: "CSS 371",
+              title: "The Business of Technology",
+              summary:
+                "Product marketing strategy, customer/management communication and the ethics of shipping technology.",
+            },
+          ],
+        },
       },
       {
         id: "skills",
