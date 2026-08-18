@@ -24,5 +24,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <Dashboard />;
+  return (
+    <>
+      <BootSplash />
+      <Dashboard />
+    </>
+  );
 }
