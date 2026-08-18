@@ -127,7 +127,7 @@ export const categories: Category[] = [
           minor: "Minor in Data Science",
           school: "University of Washington Bothell",
           gpa: "3.6",
-          graduation: "Expected June 2027",
+          graduation: "\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0March 2025",
           courses: [
             {
               code: "CSS 342",
