@@ -330,7 +330,7 @@ export const categories: Category[] = [
           cover: coverSps,
           publisher: "Seattle Public Schools × Avanade",
           released: "June 2026",
-          players: "1 PM · 2 classrooms",
+          players: "2 PMs · 2 classrooms",
           rating: 4.5,
           gamerscore: { earned: 700, total: 1000 },
           achievements: [
