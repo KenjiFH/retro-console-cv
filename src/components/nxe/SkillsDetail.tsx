@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Brain, Lock, ArrowLeft } from "lucide-react";
+import { Lock, ArrowLeft } from "lucide-react";
 import type { SkillBadge, Tile } from "@/data/portfolio";
 import { playNxe } from "@/lib/nxe-sound";
+import { TileIcon } from "./TileIcon";
 
 function iconUrl(slug: string) {
   return slug.startsWith("http") ? slug : `https://cdn.simpleicons.org/${slug}/white`;
