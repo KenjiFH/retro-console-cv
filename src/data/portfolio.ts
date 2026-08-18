@@ -235,7 +235,7 @@ export const categories: Category[] = [
       {
         id: "apexiel",
         icon: "Briefcase",
-        title: "Apexiel Inc.",
+        title: "Apexiel Inc. TPM",
         subtitle: "Technical Product Manager Intern (iOS Focus)",
         meta: "June 2025 – December 2026 · Seattle, WA",
         blurb:
@@ -285,7 +285,7 @@ export const categories: Category[] = [
       {
         id: "uw-research",
         icon: "FlaskConical",
-        title: "University of Washington",
+        title: "University of Washington SDE",
         subtitle: "Undergraduate Research Assistant",
         meta: "March 2025 – June 2025 · Bothell, WA",
         blurb:
@@ -315,7 +315,7 @@ export const categories: Category[] = [
       {
         id: "sps",
         icon: "HeartHandshake",
-        title: "Seattle Public Schools × Avanade",
+        title: "SPS X Avanade Pro bono project",
         subtitle: "Pro Bono Technical Product Manager · NextGen Scholars",
         meta: "June 2026 · Seattle, WA",
         blurb:
