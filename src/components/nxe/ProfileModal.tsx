@@ -208,10 +208,10 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                                 <Gamepad2 size={20} className="text-white" />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <p className="truncate text-[0.95rem] font-semibold text-white">
+                                <p className="break-words text-[0.95rem] font-semibold text-white">
                                   {t.title}
                                 </p>
-                                <p className="truncate text-[0.8rem] font-light text-white/65">
+                                <p className="break-words text-[0.8rem] font-light text-white/65">
                                   {t.subtitle}
                                 </p>
                               </div>
@@ -277,16 +277,16 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                           </div>
                           <div className="min-w-0 flex-1">
                             <p
-                              className={`truncate text-[0.95rem] font-semibold ${
+                              className={`break-words text-[0.95rem] font-semibold ${
                                 a.unlocked ? "text-white" : "text-white/45"
                               }`}
                             >
                               {a.name}
                             </p>
-                            <p className="truncate text-[0.8rem] font-light text-white/65">
+                            <p className="break-words text-[0.8rem] font-light text-white/65">
                               {a.desc}
                             </p>
-                            <p className="truncate text-[0.7rem] font-light text-white/40">
+                            <p className="break-words text-[0.7rem] font-light text-white/40">
                               {a.gameTitle}
                             </p>
                           </div>
