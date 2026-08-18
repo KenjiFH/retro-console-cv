@@ -13,6 +13,7 @@ import {
   Mail,
   Smartphone,
   User,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
@@ -31,6 +32,7 @@ const map: Record<string, LucideIcon> = {
   Mail,
   Smartphone,
   User,
+  Wrench,
 };
 
 export function TileIcon({ name, size = 120 }: { name: string; size?: number }) {

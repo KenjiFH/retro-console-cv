@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Brain, Lock, ArrowLeft } from "lucide-react";
+import { Lock, ArrowLeft } from "lucide-react";
 import type { SkillBadge, Tile } from "@/data/portfolio";
 import { playNxe } from "@/lib/nxe-sound";
+import { TileIcon } from "./TileIcon";
 
 function iconUrl(slug: string) {
   return slug.startsWith("http") ? slug : `https://cdn.simpleicons.org/${slug}/white`;
@@ -107,7 +108,7 @@ export function SkillsDetail({ tile }: { tile: Tile }) {
         style={{ background: "linear-gradient(180deg, oklch(0.85 0.17 130 / 0.35), transparent)" }}
       >
         <div className="tile-face grid size-16 shrink-0 place-items-center rounded-[6px]">
-          <Brain size={34} className="text-white" />
+          <TileIcon name={tile.icon} size={34} />
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="text-shadow-nxe text-2xl font-semibold text-white">{tile.title}</h2>

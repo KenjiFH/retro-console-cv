@@ -172,7 +172,7 @@ export const categories: Category[] = [
       },
       {
         id: "skills",
-        icon: "Brain",
+        icon: "Wrench",
         title: "Skills",
         subtitle: "Engineering & Delivery Toolkit",
         blurb:
@@ -217,6 +217,14 @@ export const categories: Category[] = [
           "Continuous upskilling in cloud AI, mobile, and systems engineering",
         ],
         tags: ["Azure AI Fundamentals"],
+        skills: [
+          { id: "cert-azure-ai-900", iconSlug: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg", name: "Azure AI Fundamentals", desc: "Microsoft Certified: AI-900 — core AI, ML and Azure AI service concepts.", points: 100, unlocked: true, group: "Earned" },
+          { id: "cert-scrum-practice", iconSlug: "jira", name: "Agile Practitioner", desc: "Hands-on Agile/Scrum delivery: sprint planning, standups and backlog grooming.", points: 50, unlocked: true, group: "Earned" },
+          { id: "cert-git-flow", iconSlug: "git", name: "Version Control Pro", desc: "Branching strategy, code review and release management with Git.", points: 30, unlocked: true, group: "Earned" },
+          { id: "cert-azure-ai-102", iconSlug: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg", name: "Azure AI Engineer", desc: "AI-102 — build and deploy AI solutions on Azure. In progress.", points: 150, unlocked: false, group: "In Progress" },
+          { id: "cert-aws-cp", iconSlug: "amazonwebservices", name: "AWS Cloud Practitioner", desc: "Foundational AWS cloud concepts, services and pricing.", points: 100, unlocked: false, group: "In Progress" },
+          { id: "cert-psm", iconSlug: "scrumalliance", name: "Professional Scrum Master", desc: "Formal PSM I credential for Scrum framework mastery.", points: 120, unlocked: false, group: "In Progress" },
+        ],
       },
     ],
   },
