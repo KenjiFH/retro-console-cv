@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -11,10 +12,10 @@ import {
 type GroupApi = {
   report: (id: string, scale: number) => void;
   release: (id: string) => void;
-  scale: number;
 };
 
-const FitTextGroupContext = createContext<GroupApi | null>(null);
+const GroupApiContext = createContext<GroupApi | null>(null);
+const GroupScaleContext = createContext<number>(1);
 
 /**
  * Wrap several FitText instances so they all render at the same font scale
@@ -23,23 +24,28 @@ const FitTextGroupContext = createContext<GroupApi | null>(null);
 export function FitTextGroup({ children }: { children: ReactNode }) {
   const [scales, setScales] = useState<Record<string, number>>({});
 
-  const api = useMemo<GroupApi>(() => {
-    const values = Object.values(scales);
-    return {
-      scale: values.length ? Math.min(...values) : 1,
-      report: (id, scale) =>
-        setScales((prev) => (prev[id] === scale ? prev : { ...prev, [id]: scale })),
-      release: (id) =>
-        setScales((prev) => {
-          if (!(id in prev)) return prev;
-          const next = { ...prev };
-          delete next[id];
-          return next;
-        }),
-    };
-  }, [scales]);
+  const report = useCallback((id: string, scale: number) => {
+    setScales((prev) => (prev[id] === scale ? prev : { ...prev, [id]: scale }));
+  }, []);
 
-  return <FitTextGroupContext.Provider value={api}>{children}</FitTextGroupContext.Provider>;
+  const release = useCallback((id: string) => {
+    setScales((prev) => {
+      if (!(id in prev)) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+  }, []);
+
+  const api = useMemo(() => ({ report, release }), [report, release]);
+  const values = Object.values(scales);
+  const scale = values.length ? Math.min(...values) : 1;
+
+  return (
+    <GroupApiContext.Provider value={api}>
+      <GroupScaleContext.Provider value={scale}>{children}</GroupScaleContext.Provider>
+    </GroupApiContext.Provider>
+  );
 }
 
 let uid = 0;
@@ -57,35 +63,36 @@ export function FitText({
   const wrap = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);
   const [scale, setScale] = useState(1);
-  const group = useContext(FitTextGroupContext);
-  const idRef = useRef<string>(`fit-${(uid += 1)}`);
+  const api = useContext(GroupApiContext);
+  const groupScale = useContext(GroupScaleContext);
+  const idRef = useRef<string>("");
+  if (!idRef.current) idRef.current = `fit-${(uid += 1)}`;
 
   useEffect(() => {
+    const id = idRef.current;
     const measure = () => {
       const w = wrap.current;
       const i = inner.current;
       if (!w || !i) return;
       const available = w.clientWidth;
-      const needed = i.scrollWidth / (scaleRef.current || 1);
+      const needed = i.scrollWidth;
       if (!available || !needed) return;
       const next = needed > available ? Math.max(min, available / needed) : 1;
       setScale(next);
-      group?.report(idRef.current, next);
+      api?.report(id, next);
     };
     measure();
     const ro = new ResizeObserver(measure);
     if (wrap.current) ro.observe(wrap.current);
     return () => ro.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [children, min]);
+  }, [children, min, api]);
 
-  const scaleRef = useRef(scale);
-  scaleRef.current = scale;
+  useEffect(() => {
+    const id = idRef.current;
+    return () => api?.release(id);
+  }, [api]);
 
-  const id = idRef.current;
-  useEffect(() => () => group?.release(id), [group, id]);
-
-  const applied = group ? Math.min(group.scale, scale) : scale;
+  const applied = api ? Math.min(groupScale, scale) : scale;
 
   return (
     <span ref={wrap} className={`block w-full overflow-hidden ${className}`}>
