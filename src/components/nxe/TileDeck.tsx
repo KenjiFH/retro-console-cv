@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
-import { FitText } from "./FitText";
+import { FitText, FitTextGroup } from "./FitText";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 
