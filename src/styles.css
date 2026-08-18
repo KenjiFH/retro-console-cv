@@ -19,7 +19,10 @@
  */
 
 @theme inline {
-  --font-nxe: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  --font-nxe: "Convection", "Xbox 360", "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-nxe);
+  --font-mono: var(--font-nxe);
+
   --color-nxe-green: var(--nxe-green);
   --color-nxe-green-bright: var(--nxe-green-bright);
   --color-nxe-green-deep: var(--nxe-green-deep);
@@ -177,6 +180,15 @@
     border-color: var(--color-border);
   }
 
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-nxe);
+  }
+
   body {
     background-color: oklch(0.15 0.02 150);
     color: oklch(0.99 0 0);
@@ -184,6 +196,7 @@
     overflow: hidden;
   }
 }
+
 
 @utility nxe-sky {
   background: var(--nxe-sky);
