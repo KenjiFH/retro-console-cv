@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Star, Trophy, Users, CalendarDays, ExternalLink, Play, Images } from "lucide-react";
 import type { Tile } from "@/data/portfolio";
-import { FitText } from "./FitText";
 
 
 function Stars({ rating }: { rating: number }) {
@@ -48,10 +47,10 @@ export function GameDetail({ tile }: { tile: Tile }) {
         />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
           <div className="min-w-0">
-            <h2 className="text-shadow-nxe truncate text-2xl font-semibold text-white sm:text-3xl">
+            <h2 className="text-shadow-nxe break-words text-2xl font-semibold text-white sm:text-3xl">
               {tile.title}
             </h2>
-            <p className="truncate text-nxe-green-bright">{tile.subtitle}</p>
+            <p className="break-words text-nxe-green-bright">{tile.subtitle}</p>
           </div>
           <Stars rating={game.rating} />
         </div>
@@ -181,8 +180,8 @@ export function GameDetail({ tile }: { tile: Tile }) {
                   <Trophy size={20} className={a.unlocked ? "text-white" : "text-white/40"} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[0.95rem] font-semibold text-white">{a.name}</p>
-                  <p className="truncate text-[0.8rem] font-light text-white/65">{a.desc}</p>
+                  <p className="break-words text-[0.95rem] font-semibold text-white">{a.name}</p>
+                  <p className="break-words text-[0.8rem] font-light text-white/65">{a.desc}</p>
                 </div>
                 <span className="shrink-0 text-sm font-semibold text-nxe-green-bright">
                   {a.points} G
