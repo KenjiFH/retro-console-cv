@@ -24,9 +24,6 @@ function TileFace({ tile, active }: { tile: Tile; active: boolean }) {
         <p className="text-shadow-nxe break-words text-[1.15rem] font-semibold leading-tight text-white">
           {tile.title}
         </p>
-        <p className="break-words text-[0.8rem] font-light leading-snug text-white/70">
-          {tile.subtitle}
-        </p>
       </div>
 
       {active && (
