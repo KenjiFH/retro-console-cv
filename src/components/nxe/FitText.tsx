@@ -31,10 +31,10 @@ export function FitText({
   }, [children, min]);
 
   return (
-    <span ref={wrap} className={`block w-full overflow-hidden ${className}`}>
+    <span ref={wrap} className={`block w-full overflow-hidden text-center ${className}`}>
       <span
         ref={inner}
-        className="inline-block whitespace-nowrap origin-left"
+        className="inline-block whitespace-nowrap origin-center"
         style={{ transform: `scale(${scale})` }}
       >
         {children}
