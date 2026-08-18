@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Star, Trophy, Users, CalendarDays, ExternalLink, Play, Images } from "lucide-react";
 import type { Tile } from "@/data/portfolio";
+import { FitText } from "./FitText";
 
 
 function Stars({ rating }: { rating: number }) {
@@ -57,17 +58,17 @@ export function GameDetail({ tile }: { tile: Tile }) {
       </div>
 
       <div className="grid gap-3 border-b border-white/15 px-6 py-4 text-[0.8rem] font-light text-white/70 sm:grid-cols-3">
-        <span className="flex items-center gap-2">
-          <Trophy size={14} className="text-nxe-green-bright" />
-          {game.publisher}
+        <span className="flex min-w-0 items-center gap-2">
+          <Trophy size={14} className="shrink-0 text-nxe-green-bright" />
+          <FitText>{game.publisher}</FitText>
         </span>
-        <span className="flex items-center gap-2">
-          <CalendarDays size={14} className="text-nxe-green-bright" />
-          {game.released}
+        <span className="flex min-w-0 items-center gap-2">
+          <CalendarDays size={14} className="shrink-0 text-nxe-green-bright" />
+          <FitText>{game.released}</FitText>
         </span>
-        <span className="flex items-center gap-2">
-          <Users size={14} className="text-nxe-green-bright" />
-          {game.players}
+        <span className="flex min-w-0 items-center gap-2">
+          <Users size={14} className="shrink-0 text-nxe-green-bright" />
+          <FitText>{game.players}</FitText>
         </span>
       </div>
 
