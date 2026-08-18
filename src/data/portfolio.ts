@@ -299,7 +299,7 @@ export const categories: Category[] = [
         tags: ["PyTorch", "ROS2", "SLAM", "RealSense"],
         game: {
           cover: coverUw,
-          publisher: "University of Washington · NASA sponsored",
+          publisher: "UW X NASA",
           released: "March 2025",
           players: "Cross-functional team of 12",
           rating: 4,
