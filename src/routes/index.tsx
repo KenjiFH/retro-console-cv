@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Dashboard } from "@/components/nxe/Dashboard";
-import { BootSplash } from "@/components/nxe/BootSplash";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,10 +24,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return (
-    <>
-      <BootSplash />
-      <Dashboard />
-    </>
-  );
+  return <Dashboard />;
 }
