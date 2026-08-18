@@ -1,8 +1,9 @@
 import { motion } from "motion/react";
 import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
-import { FitText, FitTextGroup } from "./FitText";
+import { FitText } from "./FitText";
 import { useIsMobile } from "@/hooks/use-mobile";
+
 
 const spring = { type: "spring" as const, stiffness: 420, damping: 36, mass: 0.9 };
 
@@ -21,18 +22,10 @@ function TileFace({ tile, active }: { tile: Tile; active: boolean }) {
         <TileIcon name={tile.icon} size={active ? 108 : 84} />
       </div>
       <div className="absolute inset-x-0 bottom-0 p-4 text-left">
-        <FitText
-          group="tile-title"
-          className="text-shadow-nxe text-[1.15rem] font-semibold leading-tight tracking-normal text-white"
-        >
+        <FitText className="text-shadow-nxe text-[1.15rem] font-semibold text-white">
           {tile.title}
         </FitText>
-        <FitText
-          group="tile-subtitle"
-          className="text-[0.8rem] font-light leading-tight tracking-normal text-white/70"
-        >
-          {tile.subtitle}
-        </FitText>
+        <FitText className="text-[0.8rem] font-light text-white/70">{tile.subtitle}</FitText>
       </div>
 
       {active && (
@@ -53,50 +46,48 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
   const isMobile = useIsMobile();
   const gap = isMobile ? 120 : 210;
   return (
-    <FitTextGroup>
-      <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
-        {tiles.map((tile, i) => {
-          const offset = i - index;
-          const active = offset === 0;
-          const size = active ? 1 : Math.max(0.62, 0.85 - (offset - 1) * 0.1);
-          const gone = offset < 0;
+    <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
+      {tiles.map((tile, i) => {
+        const offset = i - index;
+        const active = offset === 0;
+        const size = active ? 1 : Math.max(0.62, 0.85 - (offset - 1) * 0.1);
+        const gone = offset < 0;
 
-          return (
-            <motion.button
-              type="button"
-              key={tile.id}
-              onClick={() => (active ? onOpen() : onFocus(i))}
-              aria-label={tile.title}
-              className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] w-[clamp(220px,26vw,340px)] origin-bottom-left cursor-pointer outline-none"
-              animate={{
-                x: gone ? -520 : offset * gap,
-                y: gone ? 0 : -offset * 26,
-                scale: gone ? 0.7 : size,
-                opacity: gone ? 0 : active ? 1 : 0.9,
-                filter: active ? "brightness(1)" : `brightness(${0.72 - offset * 0.04})`,
-                zIndex: 40 - Math.abs(offset),
+        return (
+          <motion.button
+            type="button"
+            key={tile.id}
+            onClick={() => (active ? onOpen() : onFocus(i))}
+            aria-label={tile.title}
+            className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] w-[clamp(220px,26vw,340px)] origin-bottom-left cursor-pointer outline-none"
+            animate={{
+              x: gone ? -520 : offset * gap,
+              y: gone ? 0 : -offset * 26,
+              scale: gone ? 0.7 : size,
+              opacity: gone ? 0 : active ? 1 : 0.9,
+              filter: active ? "brightness(1)" : `brightness(${0.72 - offset * 0.04})`,
+              zIndex: 40 - Math.abs(offset),
+            }}
+            transition={spring}
+          >
+            <TileFace tile={tile} active={active} />
+            {/* floor reflection */}
+            <div
+              className="pointer-events-none absolute inset-x-0 top-full h-[45%] overflow-hidden"
+              style={{
+                transform: "scaleY(-1)",
+                opacity: active ? 0.3 : 0.14,
+                maskImage: "linear-gradient(to top, transparent 10%, black 100%)",
+                WebkitMaskImage: "linear-gradient(to top, transparent 10%, black 100%)",
               }}
-              transition={spring}
             >
-              <TileFace tile={tile} active={active} />
-              {/* floor reflection */}
-              <div
-                className="pointer-events-none absolute inset-x-0 top-full h-[45%] overflow-hidden"
-                style={{
-                  transform: "scaleY(-1)",
-                  opacity: active ? 0.3 : 0.14,
-                  maskImage: "linear-gradient(to top, transparent 10%, black 100%)",
-                  WebkitMaskImage: "linear-gradient(to top, transparent 10%, black 100%)",
-                }}
-              >
-                <div className="h-[240%] w-full">
-                  <TileFace tile={tile} active={false} />
-                </div>
+              <div className="h-[240%] w-full">
+                <TileFace tile={tile} active={false} />
               </div>
-            </motion.button>
-          );
-        })}
-      </div>
-    </FitTextGroup>
+            </div>
+          </motion.button>
+        );
+      })}
+    </div>
   );
 }

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Star, Trophy, Users, CalendarDays, ExternalLink, Play, Images } from "lucide-react";
 import type { Tile } from "@/data/portfolio";
-import { FitText, FitTextGroup } from "./FitText";
+import { FitText } from "./FitText";
+
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -25,6 +26,7 @@ export function GameDetail({ tile }: { tile: Tile }) {
   const game = tile.game!;
   const [mediaIndex, setMediaIndex] = useState(0);
   const pct = Math.round((game.gamerscore.earned / game.gamerscore.total) * 100);
+
 
   return (
     <div>
@@ -55,22 +57,20 @@ export function GameDetail({ tile }: { tile: Tile }) {
         </div>
       </div>
 
-      <FitTextGroup>
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-b border-white/15 px-6 py-4 text-center text-[0.8rem] font-light tracking-normal text-white/70">
-          <span className="flex items-center justify-center gap-2">
-            <Trophy size={14} className="shrink-0 text-nxe-green-bright" />
-            <FitText group="meta">{game.publisher}</FitText>
-          </span>
-          <span className="flex items-center justify-center gap-2">
-            <CalendarDays size={14} className="shrink-0 text-nxe-green-bright" />
-            <FitText group="meta">{game.released}</FitText>
-          </span>
-          <span className="flex items-center justify-center gap-2">
-            <Users size={14} className="shrink-0 text-nxe-green-bright" />
-            <FitText group="meta">{game.players}</FitText>
-          </span>
-        </div>
-      </FitTextGroup>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-b border-white/15 px-6 py-4 text-center text-[0.8rem] font-light text-white/70">
+        <span className="flex items-center justify-center gap-2">
+          <Trophy size={14} className="shrink-0 text-nxe-green-bright" />
+          <FitText>{game.publisher}</FitText>
+        </span>
+        <span className="flex items-center justify-center gap-2">
+          <CalendarDays size={14} className="shrink-0 text-nxe-green-bright" />
+          <FitText>{game.released}</FitText>
+        </span>
+        <span className="flex items-center justify-center gap-2">
+          <Users size={14} className="shrink-0 text-nxe-green-bright" />
+          <FitText>{game.players}</FitText>
+        </span>
+      </div>
 
       <div className="space-y-6 p-6">
         <div>
@@ -156,6 +156,8 @@ export function GameDetail({ tile }: { tile: Tile }) {
             </div>
           </div>
         )}
+
+
 
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-white/70">
