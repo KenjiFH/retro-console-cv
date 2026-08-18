@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
+import { FitText } from "./FitText";
 import { useIsMobile } from "@/hooks/use-mobile";
+
 
 const spring = { type: "spring" as const, stiffness: 420, damping: 36, mass: 0.9 };
 
@@ -20,11 +22,12 @@ function TileFace({ tile, active }: { tile: Tile; active: boolean }) {
         <TileIcon name={tile.icon} size={active ? 108 : 84} />
       </div>
       <div className="absolute inset-x-0 bottom-0 p-4 text-left">
-        <p className="text-shadow-nxe truncate text-[1.15rem] font-semibold text-white">
+        <FitText className="text-shadow-nxe text-[1.15rem] font-semibold text-white">
           {tile.title}
-        </p>
-        <p className="truncate text-[0.8rem] font-light text-white/70">{tile.subtitle}</p>
+        </FitText>
+        <FitText className="text-[0.8rem] font-light text-white/70">{tile.subtitle}</FitText>
       </div>
+
       {active && (
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-white/90 shadow-[0_0_18px_oklch(1_0_0/0.9)]" />
       )}
