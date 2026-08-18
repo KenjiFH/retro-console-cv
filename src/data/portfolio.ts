@@ -172,7 +172,7 @@ export const categories: Category[] = [
       },
       {
         id: "skills",
-        icon: "Brain",
+        icon: "Wrench",
         title: "Skills",
         subtitle: "Engineering & Delivery Toolkit",
         blurb:
