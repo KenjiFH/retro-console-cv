@@ -236,6 +236,17 @@ export function Dashboard() {
             playNxe("select");
             setHintOpen(true);
           }}
+          onSelect={() => {
+            if (open || profileOpen || hintOpen) return;
+            openTile();
+          }}
+          onBack={() => {
+            if (!(open || profileOpen || hintOpen)) return;
+            playNxe("back");
+            if (hintOpen) setHintOpen(false);
+            else if (profileOpen) setProfileOpen(false);
+            else setOpen(false);
+          }}
         />
       </footer>
 
