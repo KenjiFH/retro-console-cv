@@ -8,7 +8,7 @@ export function HintBar({
   onHelp?: () => void;
 }) {
   return (
-    <div className="flex w-full items-center justify-between text-white/90">
+    <div className="flex w-full items-center justify-between text-white">
       <div className="flex items-center gap-6">
         {mode === "dashboard" ? (
           <Hint color="green" letter="A" label="Select" />
