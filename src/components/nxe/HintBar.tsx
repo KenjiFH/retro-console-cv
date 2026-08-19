@@ -24,9 +24,9 @@ export function HintBar({
           type="button"
           onClick={onHelp}
           aria-label="Open navigation hints"
-          className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-sm font-light text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+          className="flex items-center gap-2 rounded-full border border-nxe-green-bright/60 bg-nxe-green-deep/90 px-3 py-1.5 text-sm font-bold text-white shadow-[0_0_18px_oklch(0.74_0.2_132/0.55)] transition-all hover:bg-nxe-green-deep hover:shadow-[0_0_28px_oklch(0.74_0.2_132/0.75)]"
         >
-          <HelpCircle size={14} />
+          <HelpCircle size={14} className="text-nxe-green-bright" />
           Help
         </button>
       )}
