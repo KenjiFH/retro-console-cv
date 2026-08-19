@@ -84,10 +84,11 @@ export function Dashboard() {
 
   const act = useCallback(
     (action: PadAction) => {
-      if (open) {
+      if (open || profileOpen) {
         if (action === "b") {
           playNxe("back");
-          setOpen(false);
+          if (profileOpen) setProfileOpen(false);
+          else setOpen(false);
         }
         return;
       }
