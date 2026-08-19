@@ -96,7 +96,7 @@ export const categories: Category[] = [
       {
         id: "overview",
         icon: "User",
-        title: "Player",
+        title: "Profile",
         subtitle: "Technical Product Manager · Builder",
         blurb:
           "I work where product management meets engineering: user research to validate the problem, prototypes to prove feasibility, and shipped systems that hold up in production.",
