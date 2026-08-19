@@ -183,10 +183,9 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                         About
                       </p>
                       <p className="text-[1.02rem] font-light leading-relaxed text-white/85">
-                        Tech consultant and builder focused on cloud, data, and AI-driven products.
-                        I like turning messy problems into clean systems &mdash; and dashboards that
-                        feel like a game console. Currently exploring applied ML, mobile, and
-                        platform engineering.
+                        Aspiring tech consultant and builder focused on creating value for
+                        people through cloud, data, and AI-driven products.{"\u00a0"} And
+                        making dashboards that feel like a retro game console UI.{"\u00a0"}
                       </p>
                     </div>
 
