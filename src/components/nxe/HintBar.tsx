@@ -11,9 +11,9 @@ export function HintBar({
     <div className="flex w-full items-center justify-between text-white">
       <div className="flex items-center gap-6">
         {mode === "dashboard" ? (
-          <Hint color="green" letter="A" label="Select" />
+          <Hint color="green" letter="A" keyboard="Enter" label="Select" />
         ) : (
-          <Hint color="red" letter="B" label="Back" />
+          <Hint color="red" letter="B" keyboard="Esc" label="Back" />
         )}
         <span className="hidden text-sm font-light text-white/60 sm:inline">
         </span>
@@ -34,7 +34,17 @@ export function HintBar({
   );
 }
 
-function Hint({ color, letter, label }: { color: "green" | "red"; letter: string; label: string }) {
+function Hint({
+  color,
+  letter,
+  keyboard,
+  label,
+}: {
+  color: "green" | "red";
+  letter: string;
+  keyboard?: string;
+  label: string;
+}) {
   return (
     <span className="flex items-center gap-3">
       <span
@@ -49,7 +59,7 @@ function Hint({ color, letter, label }: { color: "green" | "red"; letter: string
         {letter}
       </span>
       <span className="text-shadow-nxe text-lg font-semibold tracking-wide text-white drop-shadow-[0_1px_2px_oklch(0.2_0_0/0.8)]">
-        {label}
+        {keyboard ? `${keyboard} / ${label}` : label}
       </span>
     </span>
   );
