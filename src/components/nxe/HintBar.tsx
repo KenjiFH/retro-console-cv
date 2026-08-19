@@ -3,17 +3,33 @@ import { HelpCircle } from "lucide-react";
 export function HintBar({
   mode,
   onHelp,
+  onSelect,
+  onBack,
 }: {
   mode: "dashboard" | "detail";
   onHelp?: () => void;
+  onSelect?: () => void;
+  onBack?: () => void;
 }) {
   return (
     <div className="flex w-full items-center justify-between text-white">
       <div className="flex items-center gap-6">
         {mode === "dashboard" ? (
-          <Hint color="green" letter="A" label="Select" />
+          <Hint
+            color="green"
+            letter="A"
+            label="Select"
+            onClick={onSelect}
+            ariaLabel="Select (Enter)"
+          />
         ) : (
-          <Hint color="red" letter="B" label="Back" />
+          <Hint
+            color="red"
+            letter="B"
+            label="Back"
+            onClick={onBack}
+            ariaLabel="Back (Escape)"
+          />
         )}
         <span className="hidden text-sm font-light text-white/60 sm:inline">
         </span>
@@ -34,8 +50,20 @@ export function HintBar({
   );
 }
 
-function Hint({ color, letter, label }: { color: "green" | "red"; letter: string; label: string }) {
-  return (
+function Hint({
+  color,
+  letter,
+  label,
+  onClick,
+  ariaLabel,
+}: {
+  color: "green" | "red";
+  letter: string;
+  label: string;
+  onClick?: () => void;
+  ariaLabel?: string;
+}) {
+  const content = (
     <span className="flex items-center gap-3">
       <span
         className="grid size-8 place-items-center rounded-full text-sm font-bold text-white shadow-[0_0_14px_oklch(0.2_0_0/0.7),0_2px_0_0_oklch(1_0_0/0.35)_inset] ring-2 ring-white/30"
@@ -52,5 +80,18 @@ function Hint({ color, letter, label }: { color: "green" | "red"; letter: string
         {label}
       </span>
     </span>
+  );
+
+  if (!onClick) return content;
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={ariaLabel}
+      className="group rounded-lg p-1 transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+    >
+      {content}
+    </button>
   );
 }
