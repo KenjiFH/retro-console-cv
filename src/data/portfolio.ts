@@ -127,11 +127,11 @@ export const categories: Category[] = [
         ],
         tags: ["B.S. Applied Computing", "Minor: Data Science", "GPA 3.6", "2027"],
         study: {
-          degree: "B.S., Applied Computing — Computing and Software Systems",
+          degree: "Applied Computing — Computing and Software Systems",
           minor: "Minor in Data Science",
           school: "University of Washington Bothell",
           gpa: "3.6",
-          graduation: "\u00a0March 2025",
+          graduation: "Spring 2027",
           courses: [
             {
               code: "CSS 342",
