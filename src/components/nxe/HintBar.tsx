@@ -7,7 +7,6 @@ export function HintBar({ mode }: { mode: "dashboard" | "detail" }) {
         <Hint color="red" letter="B" label="Back" />
       )}
       <span className="hidden text-sm font-light text-white/60 sm:inline">
-        Arrow keys / D-pad to navigate
       </span>
     </div>
   );
