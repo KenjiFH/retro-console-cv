@@ -1,13 +1,35 @@
-export function HintBar({ mode }: { mode: "dashboard" | "detail" }) {
+import { HelpCircle } from "lucide-react";
+
+export function HintBar({
+  mode,
+  onHelp,
+}: {
+  mode: "dashboard" | "detail";
+  onHelp?: () => void;
+}) {
   return (
-    <div className="flex items-center gap-6 text-white/90">
-      {mode === "dashboard" ? (
-        <Hint color="green" letter="A" label="Select" />
-      ) : (
-        <Hint color="red" letter="B" label="Back" />
+    <div className="flex w-full items-center justify-between text-white/90">
+      <div className="flex items-center gap-6">
+        {mode === "dashboard" ? (
+          <Hint color="green" letter="A" label="Select" />
+        ) : (
+          <Hint color="red" letter="B" label="Back" />
+        )}
+        <span className="hidden text-sm font-light text-white/60 sm:inline">
+        </span>
+      </div>
+
+      {mode === "dashboard" && onHelp && (
+        <button
+          type="button"
+          onClick={onHelp}
+          aria-label="Open navigation hints"
+          className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-sm font-light text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+        >
+          <HelpCircle size={14} />
+          Help
+        </button>
       )}
-      <span className="hidden text-sm font-light text-white/60 sm:inline">
-      </span>
     </div>
   );
 }

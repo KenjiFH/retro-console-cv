@@ -10,6 +10,7 @@ import { DetailModal } from "./DetailModal";
 import { HintBar } from "./HintBar";
 import { GamerCard } from "./GamerCard";
 import { ProfileModal } from "./ProfileModal";
+import { HintModal } from "./HintModal";
 import { AchievementToast, type AchievementPopup, type ToastCorner } from "./AchievementToast";
 
 export function Dashboard() {
@@ -18,6 +19,7 @@ export function Dashboard() {
   const [open, setOpen] = useState(false);
   const [booted, setBooted] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [hintOpen, setHintOpen] = useState(false);
 
   const category = categories[catIndex]!;
   const tiles = category.tiles;
@@ -84,10 +86,11 @@ export function Dashboard() {
 
   const act = useCallback(
     (action: PadAction) => {
-      if (open || profileOpen) {
+      if (open || profileOpen || hintOpen) {
         if (action === "b") {
           playNxe("back");
-          if (profileOpen) setProfileOpen(false);
+          if (hintOpen) setHintOpen(false);
+          else if (profileOpen) setProfileOpen(false);
           else setOpen(false);
         }
         return;
@@ -130,7 +133,7 @@ export function Dashboard() {
           break;
       }
     },
-    [open, profileOpen, tiles.length, openTile],
+    [open, profileOpen, hintOpen, tiles.length, openTile],
   );
 
   useGamepad(act);
@@ -147,6 +150,14 @@ export function Dashboard() {
       Backspace: "b",
     };
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "?" || e.key === "h" || e.key === "H") {
+        e.preventDefault();
+        if (!hintOpen) {
+          playNxe("select");
+          setHintOpen(true);
+        }
+        return;
+      }
       const action = keys[e.key];
       if (!action) return;
       e.preventDefault();
@@ -154,7 +165,7 @@ export function Dashboard() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [act]);
+  }, [act, hintOpen]);
 
   // Boot swoosh on first user gesture (browsers block autoplay audio).
   useEffect(() => {
@@ -219,7 +230,13 @@ export function Dashboard() {
       </section>
 
       <footer className="absolute inset-x-0 bottom-0 z-40 flex items-center p-6 sm:p-10">
-        <HintBar mode={open ? "detail" : "dashboard"} />
+        <HintBar
+          mode={open ? "detail" : "dashboard"}
+          onHelp={() => {
+            playNxe("select");
+            setHintOpen(true);
+          }}
+        />
       </footer>
 
       <ProfileModal
@@ -231,6 +248,14 @@ export function Dashboard() {
       />
 
       <DetailModal tile={open ? activeTile : null} onClose={() => setOpen(false)} />
+
+      <HintModal
+        open={hintOpen}
+        onClose={() => {
+          playNxe("back");
+          setHintOpen(false);
+        }}
+      />
 
       <AchievementToast popup={popup} corner={toastCorner} />
     </motion.main>
