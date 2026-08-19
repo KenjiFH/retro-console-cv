@@ -60,8 +60,8 @@ function Hint({
   color: "green" | "red";
   letter: string;
   label: string;
-  onClick?: () => void;
-  ariaLabel?: string;
+  onClick: (() => void) | undefined;
+  ariaLabel: string | undefined;
 }) {
   const content = (
     <span className="flex items-center gap-3">
