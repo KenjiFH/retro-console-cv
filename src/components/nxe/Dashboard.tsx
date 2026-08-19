@@ -229,9 +229,9 @@ export function Dashboard() {
 
       </section>
 
-      <footer className="absolute inset-x-0 bottom-0 z-40 flex items-center p-6 sm:p-10">
+      <footer className="absolute inset-x-0 bottom-0 z-[60] flex items-center p-6 sm:p-10">
         <HintBar
-          mode={open ? "detail" : "dashboard"}
+          mode={open || profileOpen || hintOpen ? "detail" : "dashboard"}
           onHelp={() => {
             playNxe("select");
             setHintOpen(true);
