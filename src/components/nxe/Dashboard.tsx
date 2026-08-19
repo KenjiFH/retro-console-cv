@@ -10,6 +10,7 @@ import { DetailModal } from "./DetailModal";
 import { HintBar } from "./HintBar";
 import { GamerCard } from "./GamerCard";
 import { ProfileModal } from "./ProfileModal";
+import { HintModal } from "./HintModal";
 import { AchievementToast, type AchievementPopup, type ToastCorner } from "./AchievementToast";
 
 export function Dashboard() {
