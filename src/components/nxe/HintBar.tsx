@@ -11,9 +11,9 @@ export function HintBar({
     <div className="flex w-full items-center justify-between text-white">
       <div className="flex items-center gap-6">
         {mode === "dashboard" ? (
-          <Hint color="green" letter="A" label="Select" />
+          <Hint color="green" letter="A" keyboard="Enter" label="Select" />
         ) : (
-          <Hint color="red" letter="B" label="Back" />
+          <Hint color="red" letter="B" keyboard="Esc" label="Back" />
         )}
         <span className="hidden text-sm font-light text-white/60 sm:inline">
         </span>
