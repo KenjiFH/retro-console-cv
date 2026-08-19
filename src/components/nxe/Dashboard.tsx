@@ -130,7 +130,7 @@ export function Dashboard() {
           break;
       }
     },
-    [open, tiles.length, openTile],
+    [open, profileOpen, tiles.length, openTile],
   );
 
   useGamepad(act);
@@ -189,23 +189,7 @@ export function Dashboard() {
             }}
           />
         </div>
-        <GamerCard
-          onClick={() => {
-            playNxe("select");
-            setProfileOpen(true);
-            if (!viewed.current.has("profile")) {
-              viewed.current.add("profile");
-              playNxe("achievement");
-              setPopup({
-                id: `profile-${Date.now()}`,
-                name: 'Unlocked "Gamer Profile"',
-                points: 15,
-              });
-              if (popupTimer.current) clearTimeout(popupTimer.current);
-              popupTimer.current = setTimeout(() => setPopup(null), 4500);
-            }
-          }}
-        />
+        <GamerCard onClick={openProfile} />
 
       </header>
 
