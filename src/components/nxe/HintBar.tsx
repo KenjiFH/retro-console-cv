@@ -34,7 +34,17 @@ export function HintBar({
   );
 }
 
-function Hint({ color, letter, label }: { color: "green" | "red"; letter: string; label: string }) {
+function Hint({
+  color,
+  letter,
+  keyboard,
+  label,
+}: {
+  color: "green" | "red";
+  letter: string;
+  keyboard?: string;
+  label: string;
+}) {
   return (
     <span className="flex items-center gap-3">
       <span
@@ -49,7 +59,7 @@ function Hint({ color, letter, label }: { color: "green" | "red"; letter: string
         {letter}
       </span>
       <span className="text-shadow-nxe text-lg font-semibold tracking-wide text-white drop-shadow-[0_1px_2px_oklch(0.2_0_0/0.8)]">
-        {label}
+        {keyboard ? `${keyboard} / ${label}` : label}
       </span>
     </span>
   );
