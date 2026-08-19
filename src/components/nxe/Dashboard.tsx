@@ -41,10 +41,34 @@ export function Dashboard() {
     [],
   );
 
+  const fireProfileAchievement = useCallback(() => {
+    if (viewed.current.has("profile")) return;
+    viewed.current.add("profile");
+    playNxe("achievement");
+    setPopup({
+      id: `profile-${Date.now()}`,
+      name: 'Unlocked "Gamer Profile"',
+      points: 15,
+    });
+    if (popupTimer.current) clearTimeout(popupTimer.current);
+    popupTimer.current = setTimeout(() => setPopup(null), 4500);
+  }, []);
+
+  const openProfile = useCallback(() => {
+    playNxe("select");
+    setProfileOpen(true);
+    fireProfileAchievement();
+  }, [fireProfileAchievement]);
+
   const openTile = useCallback(() => {
+    const tile = tiles[Math.min(tileIndex, tiles.length - 1)]!;
+    // The first "About Me" card opens the gamer profile modal.
+    if (tile.id === "overview") {
+      openProfile();
+      return;
+    }
     playNxe("select");
     setOpen(true);
-    const tile = tiles[Math.min(tileIndex, tiles.length - 1)]!;
     // Only the Education card fires an unlock, and only the first time.
     if (tile.id !== "education" || viewed.current.has(tile.id)) return;
     viewed.current.add(tile.id);
@@ -56,14 +80,15 @@ export function Dashboard() {
     });
     if (popupTimer.current) clearTimeout(popupTimer.current);
     popupTimer.current = setTimeout(() => setPopup(null), 4500);
-  }, [tileIndex, tiles]);
+  }, [tileIndex, tiles, openProfile]);
 
   const act = useCallback(
     (action: PadAction) => {
-      if (open) {
+      if (open || profileOpen) {
         if (action === "b") {
           playNxe("back");
-          setOpen(false);
+          if (profileOpen) setProfileOpen(false);
+          else setOpen(false);
         }
         return;
       }
@@ -105,7 +130,7 @@ export function Dashboard() {
           break;
       }
     },
-    [open, tiles.length, openTile],
+    [open, profileOpen, tiles.length, openTile],
   );
 
   useGamepad(act);
@@ -164,23 +189,7 @@ export function Dashboard() {
             }}
           />
         </div>
-        <GamerCard
-          onClick={() => {
-            playNxe("select");
-            setProfileOpen(true);
-            if (!viewed.current.has("profile")) {
-              viewed.current.add("profile");
-              playNxe("achievement");
-              setPopup({
-                id: `profile-${Date.now()}`,
-                name: 'Unlocked "Gamer Profile"',
-                points: 15,
-              });
-              if (popupTimer.current) clearTimeout(popupTimer.current);
-              popupTimer.current = setTimeout(() => setPopup(null), 4500);
-            }
-          }}
-        />
+        <GamerCard onClick={openProfile} />
 
       </header>
 
