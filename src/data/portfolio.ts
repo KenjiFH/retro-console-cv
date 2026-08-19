@@ -5,18 +5,18 @@ import coverCompliance from "@/assets/proj-compliance.jpg";
 import coverResearch from "@/assets/proj-research.jpg";
 import coverGreenlog from "@/assets/proj-greenlog.jpg";
 import coverRx from "@/assets/proj-rx.jpg";
-import rxDemo from "@/assets/rx-demo.mp4.asset.json";
-import rxPoster from "@/assets/rx-poster.jpg.asset.json";
-import rxMockup from "@/assets/rx-mockup.png.asset.json";
-import rxSlide1 from "@/assets/rx-slide-1.jpg.asset.json";
-import rxSlide2 from "@/assets/rx-slide-2.jpg.asset.json";
-import rxSlide3 from "@/assets/rx-slide-3.jpg.asset.json";
-import rxSlide4 from "@/assets/rx-slide-4.jpg.asset.json";
-import rxSlide5 from "@/assets/rx-slide-5.jpg.asset.json";
-import rxSlide6 from "@/assets/rx-slide-6.jpg.asset.json";
-import rxSlide7 from "@/assets/rx-slide-7.jpg.asset.json";
-import rxSlide8 from "@/assets/rx-slide-8.jpg.asset.json";
-import rxSlide9 from "@/assets/rx-slide-9.jpg.asset.json";
+import rxDemo from "@/assets/rx-demo.mp4";
+import rxPoster from "@/assets/rx-poster.jpg";
+import rxMockup from "@/assets/rx-mockup.png";
+import rxSlide1 from "@/assets/rx-slide-1.jpg";
+import rxSlide2 from "@/assets/rx-slide-2.jpg";
+import rxSlide3 from "@/assets/rx-slide-3.jpg";
+import rxSlide4 from "@/assets/rx-slide-4.jpg";
+import rxSlide5 from "@/assets/rx-slide-5.jpg";
+import rxSlide6 from "@/assets/rx-slide-6.jpg";
+import rxSlide7 from "@/assets/rx-slide-7.jpg";
+import rxSlide8 from "@/assets/rx-slide-8.jpg";
+import rxSlide9 from "@/assets/rx-slide-9.jpg";
 
 export type Achievement = {
   name: string;
@@ -267,21 +267,21 @@ export const categories: Category[] = [
             { name: "App Store Launch", desc: "Take the tracker to public release.", points: 150, unlocked: false },
           ],
           trailer: {
-            src: rxDemo.url,
-            poster: rxPoster.url,
+            src: rxDemo,
+            poster: rxPoster,
             label: "RX Telemetry — MVP demo",
           },
           media: [
-            { src: rxMockup.url, caption: "Flow mockup — session, lap record & comparison screens" },
-            { src: rxSlide1.url, caption: "Final report — title" },
-            { src: rxSlide2.url, caption: "Final report — slide 2" },
-            { src: rxSlide3.url, caption: "Final report — slide 3" },
-            { src: rxSlide4.url, caption: "Final report — slide 4" },
-            { src: rxSlide5.url, caption: "Final report — slide 5" },
-            { src: rxSlide6.url, caption: "Final report — slide 6" },
-            { src: rxSlide7.url, caption: "Final report — slide 7" },
-            { src: rxSlide8.url, caption: "Final report — slide 8" },
-            { src: rxSlide9.url, caption: "Final report — slide 9" },
+            { src: rxMockup, caption: "Flow mockup — session, lap record & comparison screens" },
+            { src: rxSlide1, caption: "Final report — title" },
+            { src: rxSlide2, caption: "Final report — slide 2" },
+            { src: rxSlide3, caption: "Final report — slide 3" },
+            { src: rxSlide4, caption: "Final report — slide 4" },
+            { src: rxSlide5, caption: "Final report — slide 5" },
+            { src: rxSlide6, caption: "Final report — slide 6" },
+            { src: rxSlide7, caption: "Final report — slide 7" },
+            { src: rxSlide8, caption: "Final report — slide 8" },
+            { src: rxSlide9, caption: "Final report — slide 9" },
           ],
 
         },

@@ -1,6 +1,6 @@
-import avatarAsset from "@/assets/avatar.jpg.asset.json";
+import avatarAsset from "@/assets/avatar.jpg";
 
-const gamerpic = avatarAsset.url;
+const gamerpic = avatarAsset;
 
 export function GamerCard({ onClick }: { onClick?: () => void }) {
   return (
