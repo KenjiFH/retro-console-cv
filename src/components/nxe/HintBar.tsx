@@ -8,7 +8,7 @@ export function HintBar({
   onHelp?: () => void;
 }) {
   return (
-    <div className="flex w-full items-center justify-between text-white/90">
+    <div className="flex w-full items-center justify-between text-white">
       <div className="flex items-center gap-6">
         {mode === "dashboard" ? (
           <Hint color="green" letter="A" label="Select" />
@@ -38,17 +38,19 @@ function Hint({ color, letter, label }: { color: "green" | "red"; letter: string
   return (
     <span className="flex items-center gap-3">
       <span
-        className="grid size-8 place-items-center rounded-full text-sm font-bold text-white shadow-[0_2px_10px_oklch(0.2_0_0/0.5)]"
+        className="grid size-8 place-items-center rounded-full text-sm font-bold text-white shadow-[0_0_14px_oklch(0.2_0_0/0.7),0_2px_0_0_oklch(1_0_0/0.35)_inset] ring-2 ring-white/30"
         style={{
           background:
             color === "green"
-              ? "radial-gradient(circle at 35% 25%, oklch(0.9 0.19 130), oklch(0.5 0.15 140))"
-              : "radial-gradient(circle at 35% 25%, oklch(0.75 0.21 25), oklch(0.45 0.18 27))",
+              ? "radial-gradient(circle at 35% 25%, oklch(0.92 0.18 130), oklch(0.55 0.16 140))"
+              : "radial-gradient(circle at 35% 25%, oklch(0.78 0.2 25), oklch(0.5 0.18 27))",
         }}
       >
         {letter}
       </span>
-      <span className="text-shadow-nxe text-lg font-light">{label}</span>
+      <span className="text-shadow-nxe text-lg font-semibold tracking-wide text-white drop-shadow-[0_1px_2px_oklch(0.2_0_0/0.8)]">
+        {label}
+      </span>
     </span>
   );
 }
