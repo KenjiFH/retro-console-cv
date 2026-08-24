@@ -55,7 +55,12 @@ type Props = {
 
 export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
   const isMobile = useIsMobile();
-  const gap = isMobile ? 120 : 210;
+  const vw = useViewportWidth();
+  // Tile width matches the old clamp(220px, 26vw, 340px) sizing.
+  const tileW = Math.min(340, Math.max(220, vw * (isMobile ? 0.6 : 0.26)));
+  // Gap ~= footprint of the first receding (0.85-scaled) tile, so cards
+  // touch edge-to-edge with no dead space and every title stays visible.
+  const gap = tileW * 0.87;
   return (
     <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
       {tiles.map((tile, i) => {
@@ -70,9 +75,10 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
             key={tile.id}
             onClick={() => (active ? onOpen() : onFocus(i))}
             aria-label={tile.title}
-            className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] w-[clamp(220px,26vw,340px)] origin-bottom-left cursor-pointer outline-none"
+            className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] origin-bottom-left cursor-pointer outline-none"
+            style={{ width: tileW }}
             animate={{
-              x: gone ? -520 : offset * gap,
+              x: gone ? -tileW * 1.6 : offset * gap,
               y: gone ? 0 : -offset * 26,
               scale: gone ? 0.7 : size,
               opacity: gone ? 0 : active ? 1 : 0.9,
