@@ -1,3 +1,4 @@
+import coverFellow from "@/assets/work-research.jpg";
 import coverApexiel from "@/assets/work-apexiel.jpg";
 import coverUw from "@/assets/work-uw.jpg";
 import coverSps from "@/assets/work-sps.jpg";
@@ -237,10 +238,41 @@ export const categories: Category[] = [
     label: "Work Experience",
     tiles: [
       {
+        id: "research-fellow",
+        icon: "GraduationCap",
+        title: "Undergraduate Research Fellow",
+        subtitle: "UW Bothell · Mentor: Dr. Xiahua Wei",
+        meta: "UW Bothell · Bothell, WA",
+        blurb:
+          "Research on Agentic AI governance — built an operating model governance framework and deployed a B2B agent (Azure AI Foundry, Microsoft Agent Framework) as a design science project, based on 'Agentic AI: Risks vs Opportunities' by Dr. Xiahua Wei.",
+        bullets: [
+          "Designed an operating model governance framework for agentic AI systems",
+          "Deployed a B2B agent using Azure AI Foundry and the Microsoft Agent Framework as a design science project",
+          "Grounded in 'Agentic AI: Risks vs Opportunities' by faculty mentor Dr. Xiahua Wei",
+          "Awarded $1,500 in university grant funding",
+          "Accepted to the INFORMS Annual Meeting 2026 — the largest management science conference in the US",
+        ],
+        tags: ["Agentic AI", "AI Governance", "Azure AI Foundry", "MSFT Agent Framework", "Design Science"],
+        game: {
+          cover: coverFellow,
+          publisher: "UW Bothell",
+          released: "2026",
+          players: "1 researcher · 1 mentor",
+          rating: 5,
+          gamerscore: { earned: 1000, total: 1000 },
+          achievements: [
+            { name: "Grant Secured", desc: "Awarded $1,500 in university research grant funding.", points: 300, unlocked: true },
+            { name: "Conference Bound", desc: "Accepted to the INFORMS Annual Meeting 2026.", points: 300, unlocked: true },
+            { name: "Framework Architect", desc: "Created an operating model governance framework for agentic AI.", points: 200, unlocked: true },
+            { name: "Agent Deployed", desc: "Shipped a B2B agent on Azure AI Foundry + Microsoft Agent Framework.", points: 200, unlocked: true },
+          ],
+        },
+      },
+      {
         id: "apexiel",
         icon: "Briefcase",
-        title: "Apexiel Inc. TPM",
-        subtitle: "Technical Product Manager Intern (iOS Focus)",
+        title: "Apexiel Inc. SDE",
+        subtitle: "Software Development Engineer Intern (iOS Focus)",
         meta: "June 2025 – December 2026 · Seattle, WA",
         blurb:
           "Led end-to-end product management for a first-to-market motorsport data analysis app, balancing executive priorities against engineering tradeoffs.",
