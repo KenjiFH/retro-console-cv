@@ -58,15 +58,18 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
   const vw = useViewportWidth();
   // Tile width matches the old clamp(220px, 26vw, 340px) sizing.
   const tileW = Math.min(340, Math.max(220, vw * (isMobile ? 0.6 : 0.26)));
-  // Each receding card starts where the previous card's scaled footprint
-  // ends (plus a small pad), so titles stay fully visible with no dead
-  // whitespace between cards.
+  // Classic NXE recede: each card is progressively smaller and tucks
+  // slightly behind the previous one, so deeper cards are more hidden.
   const scaleAt = (offset: number) =>
-    offset === 0 ? 1 : Math.max(0.62, 0.85 - (offset - 1) * 0.1);
-  const pad = 16;
+    offset === 0 ? 1 : Math.max(0.5, 0.8 - (offset - 1) * 0.13);
+  const pad = 14;
   const xAt = (offset: number) => {
     let x = 0;
-    for (let j = 0; j < offset; j++) x += scaleAt(j) * tileW + pad;
+    for (let j = 0; j < offset; j++) {
+      // 0.9 tuck factor overlaps each card under the previous one;
+      // pad shrinks with depth so far cards bunch together.
+      x += scaleAt(j) * tileW * 0.9 + pad * scaleAt(j + 1);
+    }
     return x;
   };
   return (
@@ -87,10 +90,10 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
             style={{ width: tileW }}
             animate={{
               x: gone ? -tileW * 1.6 : xAt(offset),
-              y: gone ? 0 : -offset * 26,
+              y: gone ? 0 : -offset * 24,
               scale: gone ? 0.7 : size,
-              opacity: gone ? 0 : active ? 1 : 0.9,
-              filter: active ? "brightness(1)" : `brightness(${0.72 - offset * 0.04})`,
+              opacity: gone ? 0 : Math.max(0.55, 1 - offset * 0.1),
+              filter: active ? "brightness(1)" : `brightness(${Math.max(0.45, 0.85 - offset * 0.09)})`,
               zIndex: 40 - Math.abs(offset),
             }}
             transition={spring}
