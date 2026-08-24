@@ -42,7 +42,7 @@ type Props = {
 
 export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
   const isMobile = useIsMobile();
-  const gap = isMobile ? 120 : 210;
+  const gap = isMobile ? 210 : 390;
   return (
     <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
       {tiles.map((tile, i) => {
