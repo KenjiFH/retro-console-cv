@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
@@ -41,38 +40,16 @@ type Props = {
   onOpen: () => void;
 };
 
-const scaleFor = (offset: number) => Math.max(0.62, 0.85 - (offset - 1) * 0.1);
-
-function useCardWidth() {
-  const [w, setW] = useState(340);
-  useEffect(() => {
-    const update = () => setW(Math.min(340, Math.max(220, window.innerWidth * 0.26)));
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-  return w;
-}
-
 export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
   const isMobile = useIsMobile();
-  const cardW = useCardWidth();
-  // constant visible padding between card edges, regardless of scale
-  const pad = isMobile ? 48 : 84;
-  const xFor = (offset: number) => {
-    if (offset <= 0) return 0;
-    let x = cardW + pad;
-    for (let k = 1; k < offset; k++) x += cardW * scaleFor(k) + pad;
-    return x;
-  };
+  const gap = isMobile ? 210 : 390;
   return (
     <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
       {tiles.map((tile, i) => {
         const offset = i - index;
         const active = offset === 0;
-        const size = active ? 1 : scaleFor(offset);
+        const size = active ? 1 : Math.max(0.62, 0.85 - (offset - 1) * 0.1);
         const gone = offset < 0;
-        const blur = Math.min(0.8 + offset * 0.8, 3);
 
         return (
           <motion.button
@@ -82,13 +59,11 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
             aria-label={tile.title}
             className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] w-[clamp(220px,26vw,340px)] origin-bottom-left cursor-pointer outline-none"
             animate={{
-              x: gone ? -520 : xFor(offset),
+              x: gone ? -520 : offset * gap,
               y: gone ? 0 : -offset * 26,
               scale: gone ? 0.7 : size,
               opacity: gone ? 0 : active ? 1 : 0.9,
-              filter: active
-                ? "brightness(1) blur(0px) drop-shadow(0 24px 28px rgb(0 0 0 / 0.45))"
-                : `brightness(${0.72 - offset * 0.04}) blur(${blur}px) drop-shadow(0 34px 38px rgb(0 0 0 / 0.55))`,
+              filter: active ? "brightness(1)" : `brightness(${0.72 - offset * 0.04})`,
               zIndex: 40 - Math.abs(offset),
             }}
             transition={spring}
