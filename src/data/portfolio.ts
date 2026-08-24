@@ -1,4 +1,4 @@
-import coverResearch from "@/assets/work-research.jpg";
+import coverFellow from "@/assets/work-research.jpg";
 import coverApexiel from "@/assets/work-apexiel.jpg";
 import coverUw from "@/assets/work-uw.jpg";
 import coverSps from "@/assets/work-sps.jpg";
@@ -254,7 +254,7 @@ export const categories: Category[] = [
         ],
         tags: ["Agentic AI", "AI Governance", "Azure AI Foundry", "MSFT Agent Framework", "Design Science"],
         game: {
-          cover: coverResearch,
+          cover: coverFellow,
           publisher: "UW Bothell",
           released: "2026",
           players: "1 researcher · 1 mentor",
