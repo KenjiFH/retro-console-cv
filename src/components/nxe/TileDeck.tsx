@@ -58,15 +58,23 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
   const vw = useViewportWidth();
   // Tile width matches the old clamp(220px, 26vw, 340px) sizing.
   const tileW = Math.min(340, Math.max(220, vw * (isMobile ? 0.6 : 0.26)));
-  // Gap ~= footprint of the first receding (0.85-scaled) tile, so cards
-  // touch edge-to-edge with no dead space and every title stays visible.
-  const gap = tileW * 0.87;
+  // Each receding card starts where the previous card's scaled footprint
+  // ends (plus a small pad), so titles stay fully visible with no dead
+  // whitespace between cards.
+  const scaleAt = (offset: number) =>
+    offset === 0 ? 1 : Math.max(0.62, 0.85 - (offset - 1) * 0.1);
+  const pad = 16;
+  const xAt = (offset: number) => {
+    let x = 0;
+    for (let j = 0; j < offset; j++) x += scaleAt(j) * tileW + pad;
+    return x;
+  };
   return (
     <div className="relative h-[clamp(200px,32vh,340px)] w-full" style={{ perspective: 1400 }}>
       {tiles.map((tile, i) => {
         const offset = i - index;
         const active = offset === 0;
-        const size = active ? 1 : Math.max(0.62, 0.85 - (offset - 1) * 0.1);
+        const size = scaleAt(offset);
         const gone = offset < 0;
 
         return (
@@ -78,7 +86,7 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
             className="absolute left-0 top-0 h-[clamp(200px,32vh,340px)] origin-bottom-left cursor-pointer outline-none"
             style={{ width: tileW }}
             animate={{
-              x: gone ? -tileW * 1.6 : offset * gap,
+              x: gone ? -tileW * 1.6 : xAt(offset),
               y: gone ? 0 : -offset * 26,
               scale: gone ? 0.7 : size,
               opacity: gone ? 0 : active ? 1 : 0.9,
