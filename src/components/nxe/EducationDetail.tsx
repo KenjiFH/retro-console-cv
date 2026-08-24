@@ -89,11 +89,9 @@ export function EducationDetail({ tile }: { tile: Tile }) {
                 <dl className="grid gap-3 sm:grid-cols-2">
                   {[
                     ["Degree", study.degree],
-                    ["Minor", study.minor],
                     ["School", study.school],
                     ["GPA", study.gpa],
                     ["Graduation", study.graduation],
-                    ["Coursework", `${study.courses.length} core CSS courses`],
                   ].map(([k, v]) => (
                     <div
                       key={k}
