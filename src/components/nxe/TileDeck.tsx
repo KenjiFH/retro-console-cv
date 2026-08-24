@@ -90,10 +90,10 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
             style={{ width: tileW }}
             animate={{
               x: gone ? -tileW * 1.6 : xAt(offset),
-              y: gone ? 0 : -offset * 26,
+              y: gone ? 0 : -offset * 24,
               scale: gone ? 0.7 : size,
-              opacity: gone ? 0 : active ? 1 : 0.9,
-              filter: active ? "brightness(1)" : `brightness(${0.72 - offset * 0.04})`,
+              opacity: gone ? 0 : Math.max(0.35, 1 - offset * 0.14),
+              filter: active ? "brightness(1)" : `brightness(${Math.max(0.4, 0.8 - offset * 0.08)})`,
               zIndex: 40 - Math.abs(offset),
             }}
             transition={spring}
