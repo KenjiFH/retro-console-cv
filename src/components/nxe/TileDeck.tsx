@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import type { Tile } from "@/data/portfolio";
 import { TileIcon } from "./TileIcon";
@@ -5,6 +6,18 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 
 const spring = { type: "spring" as const, stiffness: 420, damping: 36, mass: 0.9 };
+
+function useViewportWidth() {
+  const [w, setW] = useState(() =>
+    typeof window === "undefined" ? 1280 : window.innerWidth,
+  );
+  useEffect(() => {
+    const onResize = () => setW(window.innerWidth);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return w;
+}
 
 function TileFace({ tile, active }: { tile: Tile; active: boolean }) {
   return (
