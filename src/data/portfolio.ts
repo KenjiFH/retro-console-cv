@@ -240,7 +240,7 @@ export const categories: Category[] = [
       {
         id: "research-fellow",
         icon: "GraduationCap",
-        title: "Undergraduate Research Fellow",
+        title: "Agentic AI Governance Researcher",
         subtitle: "UW Bothell · Mentor: Dr. Xiahua Wei",
         meta: "UW Bothell · Bothell, WA",
         blurb:
