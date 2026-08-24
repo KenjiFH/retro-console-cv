@@ -92,8 +92,8 @@ export function TileDeck({ tiles, index, onFocus, onOpen }: Props) {
               x: gone ? -tileW * 1.6 : xAt(offset),
               y: gone ? 0 : -offset * 24,
               scale: gone ? 0.7 : size,
-              opacity: gone ? 0 : Math.max(0.35, 1 - offset * 0.14),
-              filter: active ? "brightness(1)" : `brightness(${Math.max(0.4, 0.8 - offset * 0.08)})`,
+              opacity: gone ? 0 : Math.max(0.55, 1 - offset * 0.1),
+              filter: active ? "brightness(1)" : `brightness(${Math.max(0.45, 0.85 - offset * 0.09)})`,
               zIndex: 40 - Math.abs(offset),
             }}
             transition={spring}
