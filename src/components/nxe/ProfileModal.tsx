@@ -185,7 +185,7 @@ export function ProfileModal({ open, onClose }: { open: boolean; onClose: () => 
                       <p className="text-[1.02rem] font-light leading-relaxed text-white/85">
                         Aspiring tech consultant and builder focused on creating value for
                         people through cloud, data, and AI-driven products.{"\u00a0"} And
-                        making dashboards that feel like a retro game console UI.{"\u00a0"}
+                        making dashboards that feel like a retro game console UI.{"\u00a0"}Graduating in Spring 2027
                       </p>
                     </div>
 
