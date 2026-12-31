@@ -34,7 +34,7 @@ export function CategoryMenu({ categories, activeIndex, onSelect }: Props) {
                 <motion.span
                   animate={{
                     fontSize: active ? "2.6rem" : "1.7rem",
-                    opacity: active ? 1 : Math.max(0.28, 0.7 - distance * 0.18),
+                    opacity: active ? 1 : Math.max(0.65, 0.85 - distance * 0.08),
                   }}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   className={

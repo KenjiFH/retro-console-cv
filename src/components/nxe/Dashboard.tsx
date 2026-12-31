@@ -26,6 +26,7 @@ export function Dashboard() {
   const activeTile = tiles[Math.min(tileIndex, tiles.length - 1)]!;
 
   useEffect(() => {
+    setHintOpen(true);
     const t = setTimeout(() => setBooted(true), 60);
     return () => clearTimeout(t);
   }, []);
